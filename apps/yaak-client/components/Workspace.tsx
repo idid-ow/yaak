@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import { platform } from "@yaakapp-internal/platform";
 import { settingsAtom, workspacesAtom } from "@yaakapp-internal/models";
 import { Banner, HeaderSize, HStack, SidebarLayout } from "@yaakapp-internal/ui";
@@ -189,11 +190,11 @@ function WorkspaceBody() {
       bottomSlot={
         <HStack space={1} justifyContent="center" className="mt-3">
           <Button variant="border" size="sm" onClick={() => importData.mutate()}>
-            Import
+            {zh("Import")}
           </Button>
           <CreateDropdown hideFolder>
             <Button variant="border" forDropdown size="sm">
-              New Request
+              {zh("New Request")}
             </Button>
           </CreateDropdown>
         </HStack>

@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import type { DialogSize } from "@yaakapp-internal/plugins";
 import { Heading, HStack, Overlay } from "@yaakapp-internal/ui";
 import classNames from "classnames";
@@ -122,7 +123,7 @@ export function Dialog({
               <IconButton
                 className="opacity-70 hover:opacity-100"
                 onClick={onClose}
-                title="Close dialog (Esc)"
+                title={zh("Close dialog (Esc)")}
                 aria-label="Close"
                 size="sm"
                 icon="x"
