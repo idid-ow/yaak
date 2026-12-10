@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { useMemo } from "react";
 
 interface Props {
@@ -17,7 +18,7 @@ export function WebPageViewer({ html, baseUrl }: Props) {
     <div className="h-full pb-3">
       <iframe
         key={html ? "has-body" : "no-body"}
-        title="Yaak response preview"
+        title={zh("Yaak response preview")}
         srcDoc={contentForIframe}
         sandbox="allow-scripts allow-forms"
         referrerPolicy="no-referrer"

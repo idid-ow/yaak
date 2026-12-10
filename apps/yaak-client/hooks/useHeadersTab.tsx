@@ -23,7 +23,7 @@ export function useHeadersTab<T extends string>(
 
     const tab: TabItem = {
       value: tabValue,
-      label: label ?? zh("Headers"),
+      label: label ?? zh("Request headers"),
       rightSlot: <CountBadge count={numHeaders} />,
     };
 

@@ -15,7 +15,7 @@ function extractNtlmChallenge(headers: Array<{ name: string; value: string }>): 
 export const plugin: PluginDefinition = {
   authentication: {
     name: "windows",
-    label: "NTLM Auth",
+    label: "NTLM 认证",
     shortLabel: "NTLM",
     args: [
       {
@@ -32,22 +32,22 @@ export const plugin: PluginDefinition = {
       {
         type: "text",
         name: "username",
-        label: "Username",
+        label: "用户名",
         optional: true,
       },
       {
         type: "text",
         name: "password",
-        label: "Password",
+        label: "密码",
         optional: true,
         password: true,
       },
       {
         type: "accordion",
-        label: "Advanced",
+        label: "高级",
         inputs: [
-          { name: "domain", label: "Domain", type: "text", optional: true },
-          { name: "workstation", label: "Workstation", type: "text", optional: true },
+          { name: "domain", label: "域名", type: "text", optional: true },
+          { name: "workstation", label: "工作站", type: "text", optional: true },
         ],
       },
     ],

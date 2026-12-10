@@ -125,7 +125,7 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
       },
       {
         value: TAB_HEADERS,
-        label: zh("Headers"),
+        label: zh("Response headers"),
         rightSlot: (
           <CountBadge
             count={activeResponse?.requestHeaders.length ?? 0}
@@ -230,10 +230,7 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
                         </span>
                         {redirectDropWarning.droppedBodyCount > 0 && (
                           <span>
-                            Body dropped on {redirectDropWarning.droppedBodyCount}{" "}
-                            {redirectDropWarning.droppedBodyCount === 1
-                              ? "redirect hop"
-                              : "redirect hops"}
+                            有 {redirectDropWarning.droppedBodyCount} 次重定向移除了请求体
                           </span>
                         )}
                         {redirectDropWarning.droppedHeaders.length > 0 && (
@@ -308,7 +305,7 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
                         </EmptyStateText>
                       ) : activeResponse.state === "closed" &&
                         (activeResponse.contentLength ?? 0) === 0 ? (
-                        <EmptyStateText>{zh("Empty")}</EmptyStateText>
+                        <EmptyStateText>{zh("Empty response body")}</EmptyStateText>
                       ) : mimeType?.match(/^text\/event-stream/i) && viewMode === "pretty" ? (
                         <EventStreamViewer response={activeResponse} />
                       ) : mimeType?.match(/^image\/svg/) ? (
@@ -398,12 +395,12 @@ function pushHeaderName(headers: Set<string>, headerName: string): void {
 
 function getRedirectWarningLabel(warning: RedirectDropWarning): string {
   if (warning.droppedBodyCount > 0 && warning.droppedHeaders.length > 0) {
-    return "Dropped body and headers";
+    return zh("Dropped body and headers");
   }
   if (warning.droppedBodyCount > 0) {
-    return "Dropped body";
+    return zh("Dropped body");
   }
-  return "Dropped headers";
+  return zh("Dropped headers");
 }
 
 function EnsureCompleteResponse({

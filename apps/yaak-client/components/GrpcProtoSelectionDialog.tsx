@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { GrpcRequest } from "@yaakapp-internal/models";
 import { Banner, InlineCode, VStack } from "@yaakapp-internal/ui";
 import { useActiveRequest } from "../hooks/useActiveRequest";
@@ -54,7 +55,7 @@ function GrpcProtoSelectionDialogWithRequest({
         {!serverReflection && services != null && services.length > 0 && (
           <Banner className="flex flex-col gap-2">
             <p>
-              Found services{" "}
+              {zh("Found services")}{" "}
               {services?.slice(0, 5).map((s, i) => {
                 return (
                   <span key={s.name + s.methods.map((m) => m.name).join(",")}>
@@ -97,11 +98,11 @@ function GrpcProtoSelectionDialogWithRequest({
           addLabel="Add proto files or an import folder"
           addItems={[
             {
-              label: "Proto files",
+              label: zh("Proto files"),
               icon: "file_code",
               onSelect: async () => {
                 const selected = await platform.dialog.open({
-                  title: "Select Proto Files",
+                  title: zh("Select Proto Files"),
                   multiple: true,
                   filters: [{ name: "Proto Files", extensions: ["proto"] }],
                 });
@@ -112,11 +113,11 @@ function GrpcProtoSelectionDialogWithRequest({
               },
             },
             {
-              label: "Import folder",
+              label: zh("Import folder"),
               icon: "folder_code",
               onSelect: async () => {
                 const selected = await platform.dialog.open({
-                  title: "Select Proto Directory",
+                  title: zh("Select Proto Directory"),
                   directory: true,
                 });
                 if (selected == null) return;
@@ -139,12 +140,12 @@ function GrpcProtoSelectionDialogWithRequest({
       <DialogFooter
         actions={[
           {
-            label: "Refresh Schema",
+            label: zh("Refresh Schema"),
             isLoading: grpc.reflect.isFetching,
             disabled: grpc.reflect.isFetching,
             onClick: () => grpc.reflect.refetch(),
           },
-          { label: "Done", color: "primary", onClick: onDone },
+          { label: zh("Done"), color: "primary", onClick: onDone },
         ]}
       />
     </>

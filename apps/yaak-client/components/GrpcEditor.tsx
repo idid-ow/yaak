@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import { linter } from "@codemirror/lint";
 import type { EditorView } from "@codemirror/view";
 import { jsoncLanguage } from "@shopify/lang-jsonc";
@@ -65,7 +66,7 @@ export function GrpcEditor({
       return {
         type: "error",
         id: "grpc-find-service-error",
-        title: "Couldn't Find Service",
+        title: zh("Couldn't Find Service"),
         body: (
           <>
             Failed to find service <InlineCode>{request.service}</InlineCode> in schema
@@ -80,7 +81,7 @@ export function GrpcEditor({
       return {
         type: "error",
         id: "grpc-find-schema-error",
-        title: "Couldn't Find Method",
+        title: zh("Couldn't Find Method"),
         body: (
           <>
             Failed to find method <InlineCode>{request.method}</InlineCode> for{" "}
@@ -97,7 +98,7 @@ export function GrpcEditor({
       return {
         type: "error",
         id: "grpc-parse-schema-error",
-        title: "Failed to Parse Schema",
+        title: zh("Failed to Parse Schema"),
         body: (
           <VStack space={4}>
             <p>
@@ -147,9 +148,9 @@ export function GrpcEditor({
     if (request.message.trim() !== "") {
       const confirmed = await showConfirm({
         id: "grpc-generate-example",
-        title: "Generate Example",
-        description: "The current message will be replaced with an example.",
-        confirmText: "Generate",
+        title: zh("Generate Example"),
+        description: zh("The current message will be replaced with an example."),
+        confirmText: zh("Generate"),
       });
       if (!confirmed) return;
     }
@@ -171,7 +172,7 @@ export function GrpcEditor({
   const handleShowReflectionError = useCallback(() => {
     showDialog({
       id: "grpc-reflection-error",
-      title: "Reflection Failed",
+      title: zh("Reflection Failed"),
       size: "sm",
       render: ({ hide }) => (
         <>
@@ -186,7 +187,7 @@ export function GrpcEditor({
                 await handleReloadSchema();
               }}
             >
-              Retry
+              {zh("Retry")}
             </Button>
           </div>
         </>
@@ -207,37 +208,37 @@ export function GrpcEditor({
               type: "content",
               label: (
                 <Banner color="danger">
-                  <p className="mb-1">Reflection failed</p>
+                  <p className="mb-1">{zh("Reflection failed")}</p>
                   <Button
                     size="xs"
                     color="danger"
                     variant="border"
                     onClick={handleShowReflectionError}
                   >
-                    View Error
+                    {zh("View Error")}
                   </Button>
                 </Banner>
               ),
             },
             {
-              label: "Generate Example Message",
+              label: zh("Generate Example Message"),
               leftSlot: <Icon icon="magic_wand" />,
               disabled: methodSchema.type !== "schema",
               onSelect: handleGenerateExample,
             },
             { type: "separator" },
             {
-              label: "Reload Schema",
+              label: zh("Reload Schema"),
               leftSlot: <Icon icon="refresh" spin={reflectionLoading} />,
               keepOpenOnSelect: true,
               onSelect: handleReloadSchema,
             },
             {
-              label: protoFiles.length > 0 ? "Select Proto Files\u2026" : "Configure Schema\u2026",
+              label: protoFiles.length > 0 ? zh("Select Proto Files…") : zh("Configure Schema…"),
               leftSlot: <Icon icon="settings" />,
               onSelect: () => {
                 showDialog({
-                  title: "Configure Schema",
+                  title: zh("Configure Schema"),
                   size: "md",
                   className: "h-[30rem]",
                   id: "grpc-configure-schema",
@@ -250,7 +251,7 @@ export function GrpcEditor({
           <Button
             size="sm"
             variant="border"
-            title="Schema"
+            title={zh("Schema")}
             forDropdown
             isLoading={reflectionLoading}
             color={reflectionUnavailable ? "info" : reflectionError ? "danger" : "default"}

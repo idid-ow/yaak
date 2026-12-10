@@ -11,32 +11,32 @@ import {
 export const plugin: PluginDefinition = {
   authentication: {
     name: "digest",
-    label: "Digest Auth",
+    label: "摘要认证",
     shortLabel: "Digest",
     args: [
       {
         type: "text",
         name: "username",
-        label: "Username",
+        label: "用户名",
         optional: true,
       },
       {
         type: "text",
         name: "password",
-        label: "Password",
+        label: "密码",
         optional: true,
         password: true,
       },
       {
         type: "accordion",
-        label: "Advanced",
+        label: "高级",
         inputs: [
           {
             type: "text",
             name: "realm",
-            label: "Realm",
+            label: "认证领域",
             optional: true,
-            description: "Only needed when the server offers more than one realm",
+            description: "仅在服务端提供多个认证领域时填写。",
           },
         ],
       },

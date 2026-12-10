@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { type MultipartPart, parseMultipart } from "@mjackson/multipart-parser";
 import { lazy, Suspense, useMemo } from "react";
 import { languageFromContentType } from "../../lib/contentType";
@@ -36,7 +37,7 @@ export function MultipartViewer({ data, boundary, idPrefix = "multipart" }: Prop
   if (error) {
     return (
       <Banner color="danger" className="m-3">
-        Failed to parse multipart data: {error}
+        {zh("Failed to parse multipart data:")} {error}
       </Banner>
     );
   }
@@ -44,7 +45,7 @@ export function MultipartViewer({ data, boundary, idPrefix = "multipart" }: Prop
   if (parts.length === 0) {
     return (
       <Banner color="info" className="m-3">
-        No multipart parts found
+        {zh("No multipart parts found")}
       </Banner>
     );
   }
@@ -52,7 +53,7 @@ export function MultipartViewer({ data, boundary, idPrefix = "multipart" }: Prop
   return (
     <Tabs
       addBorders
-      label="Multipart"
+      label={zh("Multipart")}
       layout="horizontal"
       tabListClassName="border-r border-r-border -ml-3"
       tabs={parts.map((part, i) => ({

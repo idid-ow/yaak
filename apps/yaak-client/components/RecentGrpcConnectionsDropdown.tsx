@@ -1,13 +1,8 @@
+import { zh } from "../locales/zh-cn";
 import type { GrpcConnection } from "@yaakapp-internal/models";
 import { deleteModel } from "@yaakapp-internal/models";
 import { HStack, Icon } from "@yaakapp-internal/ui";
-import {
-  differenceInHours,
-  differenceInMinutes,
-  format,
-  isToday,
-  isYesterday,
-} from "date-fns";
+import { differenceInHours, differenceInMinutes, format, isToday, isYesterday } from "date-fns";
 import { useDeleteGrpcConnections } from "../hooks/useDeleteGrpcConnections";
 import { pluralizeCount } from "../lib/pluralize";
 import { Dropdown, type DropdownItem } from "./core/Dropdown";
@@ -46,7 +41,8 @@ export function RecentGrpcConnectionsDropdown({
     else if (hoursAgo < 6) historyGroup = "3 hours ago";
     else if (isToday(createdAtDate)) historyGroup = "Today";
     else if (isYesterday(createdAtDate)) historyGroup = "Yesterday";
-    else if (createdAtDate.getFullYear() === now.getFullYear()) historyGroup = format(createdAtDate, "MMM d");
+    else if (createdAtDate.getFullYear() === now.getFullYear())
+      historyGroup = format(createdAtDate, "MMM d");
     const absoluteTime = format(createdAt, "MMM d, yyyy, h:mm:ss a O");
 
     if (historyGroup === "Just now") {
@@ -54,7 +50,11 @@ export function RecentGrpcConnectionsDropdown({
     } else if (!hasRecentConnections && !hasShownRecentEmptyState) {
       connectionHistoryItems.push({
         type: "content",
-        label: <span className="block px-4 py-1 text-sm text-text-subtle">No recent connections</span>,
+        label: (
+          <span className="block px-4 py-1 text-sm text-text-subtle">
+            {zh("No recent connections")}
+          </span>
+        ),
       });
       hasShownRecentEmptyState = true;
     }
@@ -81,7 +81,11 @@ export function RecentGrpcConnectionsDropdown({
   if (!hasRecentConnections && !hasShownRecentEmptyState) {
     connectionHistoryItems.push({
       type: "content",
-      label: <span className="block px-4 py-1 text-sm text-text-subtle">No recent connections</span>,
+      label: (
+        <span className="block px-4 py-1 text-sm text-text-subtle">
+          {zh("No recent connections")}
+        </span>
+      ),
     });
   }
 
@@ -89,7 +93,7 @@ export function RecentGrpcConnectionsDropdown({
     <Dropdown
       items={[
         {
-          label: "Clear Connection",
+          label: zh("Clear Connection"),
           onSelect: () => deleteModel(activeConnection),
           disabled: connections.length === 0,
         },
@@ -99,12 +103,12 @@ export function RecentGrpcConnectionsDropdown({
           hidden: connections.length <= 1,
           disabled: connections.length === 0,
         },
-        { type: "separator", label: "History" },
+        { type: "separator", label: zh("History") },
         ...connectionHistoryItems,
       ]}
     >
       <IconButton
-        title="Show connection history"
+        title={zh("Show connection history")}
         icon={activeConnection?.id === latestConnectionId ? "history" : "pin"}
         className="m-0.5 text-text-subtle"
         size="sm"

@@ -33,10 +33,10 @@ import { deleteToken, getToken, resetDataDirKey } from "./store";
 type GrantType = "authorization_code" | "implicit" | "password" | "client_credentials";
 
 const grantTypes: FormInputSelectOption[] = [
-  { label: "Authorization Code", value: "authorization_code" },
-  { label: "Implicit", value: "implicit" },
-  { label: "Resource Owner Password Credential", value: "password" },
-  { label: "Client Credentials", value: "client_credentials" },
+  { label: "授权码", value: "authorization_code" },
+  { label: "隐式授权", value: "implicit" },
+  { label: "资源所有者密码凭据", value: "password" },
+  { label: "客户端凭据", value: "client_credentials" },
 ];
 
 const defaultGrantType = grantTypes[0]?.value;
@@ -97,7 +97,7 @@ export const plugin: PluginDefinition = {
     shortLabel: "OAuth 2",
     actions: [
       {
-        label: "Copy Current Token",
+        label: "复制当前令牌",
         async onSelect(ctx, { contextId, values }) {
           const tokenArgs: TokenStoreArgs = {
             contextId,
@@ -109,13 +109,13 @@ export const plugin: PluginDefinition = {
           const token = await getToken(ctx, tokenArgs);
           if (token == null) {
             await ctx.toast.show({
-              message: "No token to copy",
+              message: "没有可复制的令牌",
               color: "warning",
             });
           } else {
             await ctx.clipboard.copyText(token.response.access_token);
             await ctx.toast.show({
-              message: "Token copied to clipboard",
+              message: "令牌已复制到剪贴板",
               icon: "copy",
               color: "success",
             });
@@ -123,7 +123,7 @@ export const plugin: PluginDefinition = {
         },
       },
       {
-        label: "Delete Token",
+        label: "删除令牌",
         async onSelect(ctx, { contextId, values }) {
           const tokenArgs: TokenStoreArgs = {
             contextId,
@@ -134,19 +134,19 @@ export const plugin: PluginDefinition = {
           };
           if (await deleteToken(ctx, tokenArgs)) {
             await ctx.toast.show({
-              message: "Token deleted",
+              message: "令牌已删除",
               color: "success",
             });
           } else {
             await ctx.toast.show({
-              message: "No token to delete",
+              message: "没有可删除的令牌",
               color: "warning",
             });
           }
         },
       },
       {
-        label: "Clear Window Session",
+        label: "清除窗口会话",
         async onSelect(ctx, { contextId }) {
           await resetDataDirKey(ctx, contextId);
         },
@@ -156,33 +156,33 @@ export const plugin: PluginDefinition = {
       {
         type: "select",
         name: "grantType",
-        label: "Grant Type",
+        label: "授权类型",
         defaultValue: defaultGrantType,
         options: grantTypes,
       },
       {
         type: "select",
         name: "clientCredentialsMethod",
-        label: "Authentication Method",
+        label: "认证方式",
         description:
           '"Client Secret" sends client_secret. \n' + '"Client Assertion" sends a signed JWT.',
         defaultValue: "client_secret",
         options: [
-          { label: "Client Secret", value: "client_secret" },
-          { label: "Client Assertion", value: "client_assertion" },
+          { label: "客户端密钥", value: "client_secret" },
+          { label: "客户端断言", value: "client_assertion" },
         ],
         dynamic: hiddenIfNot(["client_credentials"]),
       },
       {
         type: "text",
         name: "clientId",
-        label: "Client ID",
+        label: "客户端 ID",
         optional: true,
       },
       {
         type: "text",
         name: "clientSecret",
-        label: "Client Secret",
+        label: "客户端密钥",
         optional: true,
         password: true,
         dynamic: hiddenIfNot(
@@ -193,7 +193,7 @@ export const plugin: PluginDefinition = {
       {
         type: "select",
         name: "clientAssertionAlgorithm",
-        label: "JWT Algorithm",
+        label: "JWT 算法",
         defaultValue: defaultJwtAlgorithm,
         options: jwtAlgorithms.map((value) => ({
           label: value === "none" ? "None" : value,
@@ -207,9 +207,8 @@ export const plugin: PluginDefinition = {
       {
         type: "text",
         name: "clientAssertionSecret",
-        label: "JWT Secret",
-        description:
-          "Can be HMAC, PEM or JWK. Make sure you pick the correct algorithm type above.",
+        label: "JWT 密钥",
+        description: "支持 HMAC、PEM 或 JWK，请在上方选择与密钥匹配的算法。",
         password: true,
         optional: true,
         multiLine: true,
@@ -221,7 +220,7 @@ export const plugin: PluginDefinition = {
       {
         type: "checkbox",
         name: "clientAssertionSecretBase64",
-        label: "JWT secret is base64 encoded",
+        label: "JWT 密钥已用 Base64 编码",
         dynamic: hiddenIfNot(
           ["client_credentials"],
           ({ clientCredentialsMethod }) => clientCredentialsMethod === "client_assertion",
@@ -231,7 +230,7 @@ export const plugin: PluginDefinition = {
         type: "text",
         name: "authorizationUrl",
         optional: true,
-        label: "Authorization URL",
+        label: "授权 URL",
         dynamic: hiddenIfNot(["authorization_code", "implicit"]),
         placeholder: authorizationUrls[0],
         completionOptions: authorizationUrls.map((url) => ({
@@ -243,7 +242,7 @@ export const plugin: PluginDefinition = {
         type: "text",
         name: "accessTokenUrl",
         optional: true,
-        label: "Access Token URL",
+        label: "访问令牌 URL",
         placeholder: accessTokenUrls[0],
         dynamic: hiddenIfNot(["authorization_code", "password", "client_credentials"]),
         completionOptions: accessTokenUrls.map((url) => ({
@@ -257,7 +256,7 @@ export const plugin: PluginDefinition = {
           {
             type: "checkbox",
             name: "useExternalBrowser",
-            label: "Use External Browser",
+            label: "使用外部浏览器",
             description:
               "Open authorization URL in your system browser instead of the embedded browser. " +
               "Useful when the OAuth provider blocks embedded browsers or you need existing browser sessions.",
@@ -266,10 +265,10 @@ export const plugin: PluginDefinition = {
           {
             type: "text",
             name: "redirectUri",
-            label: "Redirect URI (can be any valid URL)",
+            label: "重定向 URI（可填写任意有效 URL）",
             placeholder: "https://mysite.example.com/oauth/callback",
             description:
-              "URI the OAuth provider redirects to after authorization. Yaak intercepts this automatically in its embedded browser so any valid URI will work.",
+              "OAuth 服务完成授权后跳转到的 URI。Yaak 的内置浏览器会拦截此跳转，因此可填写任意有效 URI。",
             optional: true,
             dynamic: hiddenIfNot(
               ["authorization_code", "implicit"],
@@ -282,13 +281,13 @@ export const plugin: PluginDefinition = {
               {
                 type: "select",
                 name: "callbackType",
-                label: "Callback Type",
+                label: "回调方式",
                 description:
-                  '"Hosted Redirect" uses an external Yaak-hosted endpoint. "Localhost" starts a local server to receive the callback.',
+                  "「托管重定向」使用 Yaak 托管的外部端点。「本机回调」启动本地服务接收回调。",
                 defaultValue: "hosted",
                 options: [
-                  { label: "Hosted Redirect", value: "hosted" },
-                  { label: "Localhost", value: "localhost" },
+                  { label: "托管重定向", value: "hosted" },
+                  { label: "本机回调", value: "localhost" },
                 ],
                 dynamic: hiddenIfNot(
                   ["authorization_code", "implicit"],
@@ -298,7 +297,7 @@ export const plugin: PluginDefinition = {
               {
                 type: "text",
                 name: "callbackPort",
-                label: "Callback Port",
+                label: "回调端口",
                 placeholder: `${DEFAULT_LOCALHOST_PORT}`,
                 description:
                   "Port for the local callback server. Defaults to " +
@@ -355,16 +354,16 @@ export const plugin: PluginDefinition = {
       {
         type: "text",
         name: "state",
-        label: "State",
+        label: "状态参数",
         optional: true,
         dynamic: hiddenIfNot(["authorization_code", "implicit"]),
       },
-      { type: "text", name: "scope", label: "Scope", optional: true },
-      { type: "text", name: "audience", label: "Audience", optional: true },
+      { type: "text", name: "scope", label: "权限范围", optional: true },
+      { type: "text", name: "audience", label: "受众", optional: true },
       {
         type: "select",
         name: "tokenName",
-        label: "Token for authorization",
+        label: "用于授权的令牌",
         description:
           'Select which token to send in the "Authorization: Bearer" header. Most APIs expect ' +
           "access_token, but some (like OpenID Connect) require id_token.",
@@ -381,13 +380,13 @@ export const plugin: PluginDefinition = {
           {
             type: "checkbox",
             name: "usePkce",
-            label: "Use PKCE",
+            label: "使用 PKCE",
             dynamic: hiddenIfNot(["authorization_code"]),
           },
           {
             type: "select",
             name: "pkceChallengeMethod",
-            label: "Code Challenge Method",
+            label: "质询码生成方式",
             options: [
               { label: "SHA-256", value: PKCE_SHA256 },
               { label: "Plain", value: PKCE_PLAIN },
@@ -398,8 +397,8 @@ export const plugin: PluginDefinition = {
           {
             type: "text",
             name: "pkceCodeChallenge",
-            label: "Code Verifier",
-            placeholder: "Automatically generated when not set",
+            label: "验证码",
+            placeholder: "留空时自动生成",
             optional: true,
             dynamic: hiddenIfNot(["authorization_code"], ({ usePkce }) => !!usePkce),
           },
@@ -411,14 +410,14 @@ export const plugin: PluginDefinition = {
           {
             type: "text",
             name: "username",
-            label: "Username",
+            label: "用户名",
             optional: true,
             dynamic: hiddenIfNot(["password"]),
           },
           {
             type: "text",
             name: "password",
-            label: "Password",
+            label: "密码",
             password: true,
             optional: true,
             dynamic: hiddenIfNot(["password"]),
@@ -428,40 +427,40 @@ export const plugin: PluginDefinition = {
       {
         type: "select",
         name: "responseType",
-        label: "Response Type",
+        label: "响应类型",
         defaultValue: "token",
         options: [
-          { label: "Access Token", value: "token" },
-          { label: "ID Token", value: "id_token" },
-          { label: "ID and Access Token", value: "id_token token" },
+          { label: "访问令牌", value: "token" },
+          { label: "ID 令牌", value: "id_token" },
+          { label: "ID 令牌和访问令牌", value: "id_token token" },
         ],
         dynamic: hiddenIfNot(["implicit"]),
       },
       {
         type: "accordion",
-        label: "Advanced",
+        label: "高级",
         inputs: [
           {
             type: "text",
             name: "headerName",
-            label: "Header Name",
+            label: "请求头名称",
             defaultValue: "Authorization",
           },
           {
             type: "text",
             name: "headerPrefix",
-            label: "Header Prefix",
+            label: "请求头前缀",
             optional: true,
             defaultValue: "Bearer",
           },
           {
             type: "select",
             name: "credentials",
-            label: "Send Credentials",
+            label: "凭据发送方式",
             defaultValue: "body",
             options: [
-              { label: "In Request Body", value: "body" },
-              { label: "As Basic Authentication", value: "basic" },
+              { label: "放在请求体中", value: "body" },
+              { label: "使用 Basic 认证", value: "basic" },
             ],
             dynamic: (_ctx: Context, { values }: GetHttpAuthenticationConfigRequest) => ({
               hidden:
@@ -472,42 +471,40 @@ export const plugin: PluginDefinition = {
           {
             type: "key_value",
             name: "authorizationParams",
-            label: "Authorization Params",
-            description: "Query params appended to the authorization URL.",
+            label: "授权参数",
+            description: "追加到授权 URL 的查询参数。",
             optional: true,
             dynamic: hiddenIfNot(["authorization_code", "implicit"]),
           },
           {
             type: "key_value",
             name: "tokenHeaders",
-            label: "Token Headers",
-            description:
-              "Headers sent with the token request, and when refreshing unless overridden.",
+            label: "令牌请求头",
+            description: "获取令牌时发送的请求头。刷新令牌时也沿用，除非另行配置。",
             optional: true,
             dynamic: hiddenIfNot(["authorization_code", "password", "client_credentials"]),
           },
           {
             type: "key_value",
             name: "tokenBodyParams",
-            label: "Token Body Params",
-            description:
-              "Form params sent with the token request, and when refreshing unless overridden.",
+            label: "令牌请求体参数",
+            description: "获取令牌时发送的表单参数。刷新令牌时也沿用，除非另行配置。",
             optional: true,
             dynamic: hiddenIfNot(["authorization_code", "password", "client_credentials"]),
           },
           {
             type: "key_value",
             name: "refreshHeaders",
-            label: "Refresh Headers",
-            description: "Headers sent only when refreshing the token.",
+            label: "刷新令牌请求头",
+            description: "仅在刷新令牌时发送的请求头。",
             optional: true,
             dynamic: hiddenIfNot(["authorization_code", "password"]),
           },
           {
             type: "key_value",
             name: "refreshBodyParams",
-            label: "Refresh Body Params",
-            description: "Form params sent only when refreshing the token.",
+            label: "刷新令牌请求体参数",
+            description: "仅在刷新令牌时发送的表单参数。",
             optional: true,
             dynamic: hiddenIfNot(["authorization_code", "password"]),
           },
@@ -515,7 +512,7 @@ export const plugin: PluginDefinition = {
       },
       {
         type: "accordion",
-        label: "Access Token Response",
+        label: "访问令牌响应",
         inputs: [],
         async dynamic(ctx, { contextId, values }) {
           const tokenArgs: TokenStoreArgs = {
@@ -530,7 +527,7 @@ export const plugin: PluginDefinition = {
             return { hidden: true };
           }
           return {
-            label: "Access Token Response",
+            label: "访问令牌响应",
             inputs: [
               {
                 type: "editor",

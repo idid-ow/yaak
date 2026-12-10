@@ -3,39 +3,39 @@ import type { PluginDefinition } from "@yaakapp/api";
 export const plugin: PluginDefinition = {
   authentication: {
     name: "apikey",
-    label: "API Key",
-    shortLabel: "API Key",
+    label: "API 密钥",
+    shortLabel: "API 密钥",
     args: [
       {
         type: "select",
         name: "location",
-        label: "Behavior",
+        label: "行为",
         defaultValue: "header",
         options: [
-          { label: "Insert Header", value: "header" },
-          { label: "Append Query Parameter", value: "query" },
+          { label: "写入请求头", value: "header" },
+          { label: "追加查询参数", value: "query" },
         ],
       },
       {
         type: "text",
         name: "key",
-        label: "Key",
+        label: "键",
         dynamic: (_ctx, { values }) => {
           return values.location === "query"
             ? {
-                label: "Parameter Name",
-                description: "The name of the query parameter to add to the request",
+                label: "参数名称",
+                description: "要添加到请求中的查询参数名称",
               }
             : {
-                label: "Header Name",
-                description: "The name of the header to add to the request",
+                label: "请求头名称",
+                description: "要添加到请求中的头字段名称",
               };
         },
       },
       {
         type: "text",
         name: "value",
-        label: "API Key",
+        label: "API 密钥",
         optional: true,
         password: true,
       },

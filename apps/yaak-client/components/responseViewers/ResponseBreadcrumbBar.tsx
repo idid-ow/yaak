@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { Icon } from "@yaakapp-internal/ui";
 import classNames from "classnames";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -89,7 +90,7 @@ export function ResponseBreadcrumbBar({
         ) : (
           <Crumb
             label="$"
-            tooltip="Clear filter"
+            tooltip={zh("Clear filter")}
             isApplied={isFiltered}
             onClick={appliedDepth != null && appliedDepth > 0 ? () => onSelect(0) : null}
           />
@@ -98,7 +99,7 @@ export function ResponseBreadcrumbBar({
           <IconButton
             size="xs"
             icon="chevron_left"
-            title="Scroll breadcrumbs left"
+            title={zh("Scroll breadcrumbs left")}
             iconColor="secondary"
             onClick={() => scrollBy(-1)}
             className="shrink-0 h-auto!"
@@ -138,7 +139,7 @@ export function ResponseBreadcrumbBar({
           <IconButton
             size="xs"
             icon="chevron_right"
-            title="Scroll breadcrumbs right"
+            title={zh("Scroll breadcrumbs right")}
             iconColor="secondary"
             onClick={() => scrollBy(1)}
             className="shrink-0 h-auto!"

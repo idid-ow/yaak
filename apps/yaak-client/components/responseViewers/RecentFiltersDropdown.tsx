@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { Icon } from "@yaakapp-internal/ui";
 import type { RecentFilter } from "../../hooks/useRecentFilters";
 import { Dropdown, type DropdownItem } from "../core/Dropdown";
@@ -34,13 +35,13 @@ export function RecentFiltersDropdown({
     submenuTrigger: "button",
     submenu: [
       {
-        label: filter.pinned ? "Unpin" : "Pin",
+        label: filter.pinned ? zh("Unpin") : zh("Pin"),
         icon: filter.pinned ? "unpin" : "pin",
         keepOpenOnSelect: true,
         onSelect: () => onTogglePin(filter.value),
       },
       {
-        label: "Remove",
+        label: zh("Remove"),
         icon: "trash",
         color: "danger",
         keepOpenOnSelect: true,
@@ -56,25 +57,25 @@ export function RecentFiltersDropdown({
       type: "content",
       label: (
         <span className="block px-4 py-1 text-sm text-text-subtle">
-          Filters you use are remembered here
+          {zh("Filters you use are remembered here")}
         </span>
       ),
     });
   }
 
   if (pinned.length > 0) {
-    items.push({ type: "separator", label: "Pinned" }, ...pinned.map(toItem));
+    items.push({ type: "separator", label: zh("Pinned") }, ...pinned.map(toItem));
   }
 
   if (unpinned.length > 0) {
-    items.push({ type: "separator", label: "Recent" }, ...unpinned.map(toItem));
+    items.push({ type: "separator", label: zh("Recent") }, ...unpinned.map(toItem));
   }
 
   if (recentFilters.length > 0) {
     items.push(
       { type: "separator" },
       {
-        label: "Clear All",
+        label: zh("Clear All"),
         leftSlot: <Icon icon="trash" />,
         color: "danger",
         onSelect: onClear,
@@ -87,7 +88,7 @@ export function RecentFiltersDropdown({
       <IconButton
         size="xs"
         icon="filter"
-        title="Recent filters"
+        title={zh("Recent filters")}
         iconColor="secondary"
         className="w-8 ml-0.5 mr-1 h-auto!"
       />

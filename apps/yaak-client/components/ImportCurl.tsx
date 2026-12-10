@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import { platform, useCapability } from "@yaakapp-internal/platform";
 import { Icon } from "@yaakapp-internal/ui";
 import * as m from "motion/react-m";
@@ -43,7 +44,7 @@ function ImportCurlButton() {
         className="rounded-full"
         rightSlot={<Icon icon="import" size="sm" />}
         isLoading={isLoading}
-        title="Import Curl command from clipboard"
+        title={zh("Import cURL command from clipboard")}
         onClick={async () => {
           setIsLoading(true);
           try {
@@ -56,7 +57,7 @@ function ImportCurlButton() {
           }
         }}
       >
-        Import Curl
+        {zh("Import cURL")}
       </Button>
     </m.div>
   );

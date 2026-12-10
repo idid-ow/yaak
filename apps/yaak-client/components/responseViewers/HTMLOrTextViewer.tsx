@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import type { HttpResponse } from "@yaakapp-internal/models";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
@@ -32,7 +33,7 @@ export function HTMLOrTextViewer({ response, pretty, textViewerClassName }: Prop
     return <WebPageViewer html={rawTextBody.data ?? ""} baseUrl={response.url} />;
   }
   if (rawTextBody.data == null) {
-    return <EmptyStateText>Empty response</EmptyStateText>;
+    return <EmptyStateText>{zh("Empty response")}</EmptyStateText>;
   }
   return (
     <HttpTextViewer
@@ -80,7 +81,7 @@ function HttpTextViewer({ response, text, language, pretty, className }: HttpTex
           key="save"
           size="sm"
           icon="save"
-          title="Save response to file"
+          title={zh("Save response to file")}
           disabled={actionsDisabled}
           onClick={() => saveResponse.mutate()}
           className="border !border-border-subtle"
@@ -89,7 +90,7 @@ function HttpTextViewer({ response, text, language, pretty, className }: HttpTex
           key="copy"
           size="sm"
           icon="copy"
-          title="Copy response body"
+          title={zh("Copy response body")}
           disabled={actionsDisabled}
           onClick={() => copyResponse.mutate()}
           className="border !border-border-subtle"

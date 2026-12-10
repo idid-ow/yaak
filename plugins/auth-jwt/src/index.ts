@@ -28,7 +28,7 @@ export const plugin: PluginDefinition = {
       {
         type: "select",
         name: "algorithm",
-        label: "Algorithm",
+        label: "算法",
         hideLabel: true,
         defaultValue: defaultAlgorithm,
         options: algorithms.map((value) => ({ label: value === "none" ? "None" : value, value })),
@@ -36,7 +36,7 @@ export const plugin: PluginDefinition = {
       {
         type: "text",
         name: "secret",
-        label: "Secret or Private Key",
+        label: "密钥或私钥",
         password: true,
         optional: true,
         multiLine: true,
@@ -44,25 +44,25 @@ export const plugin: PluginDefinition = {
       {
         type: "checkbox",
         name: "secretBase64",
-        label: "Secret is base64 encoded",
+        label: "密钥已用 Base64 编码",
       },
       {
         type: "editor",
         name: "payload",
-        label: "JWT Payload",
+        label: "JWT 载荷",
         language: "json",
         defaultValue: '{\n  "foo": "bar"\n}',
         placeholder: "{ }",
       },
       {
         type: "accordion",
-        label: "Advanced",
+        label: "高级",
         inputs: [
           {
             type: "editor",
             name: "headers",
-            label: "JWT Header",
-            description: "Merged with auto-generated header fields like alg (e.g., kid)",
+            label: "JWT 头部",
+            description: "与自动生成的头字段（如 alg）合并，可在此添加 kid 等字段。",
             language: "json",
             defaultValue: "{}",
             placeholder: "{ }",
@@ -71,11 +71,11 @@ export const plugin: PluginDefinition = {
           {
             type: "select",
             name: "location",
-            label: "Behavior",
+            label: "行为",
             defaultValue: "header",
             options: [
-              { label: "Insert Header", value: "header" },
-              { label: "Append Query Parameter", value: "query" },
+              { label: "写入请求头", value: "header" },
+              { label: "追加查询参数", value: "query" },
             ],
           },
           {
@@ -84,15 +84,15 @@ export const plugin: PluginDefinition = {
               {
                 type: "text",
                 name: "name",
-                label: "Header Name",
+                label: "请求头名称",
                 defaultValue: "Authorization",
                 optional: true,
-                description: "The name of the header to add to the request",
+                description: "要添加到请求中的头字段名称",
               },
               {
                 type: "text",
                 name: "headerPrefix",
-                label: "Header Prefix",
+                label: "请求头前缀",
                 optional: true,
                 defaultValue: "Bearer",
               },
@@ -108,8 +108,8 @@ export const plugin: PluginDefinition = {
           {
             type: "text",
             name: "name",
-            label: "Parameter Name",
-            description: "The name of the query parameter to add to the request",
+            label: "参数名称",
+            description: "要添加到请求中的查询参数名称",
             defaultValue: "token",
             optional: true,
             dynamic(_ctx, args) {

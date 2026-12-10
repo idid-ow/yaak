@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import type { HttpResponse } from "@yaakapp-internal/models";
 import { useSaveResponse } from "../../hooks/useSaveResponse";
 import { getContentTypeFromHeaders } from "../../lib/model_util";
@@ -29,7 +30,7 @@ export function BinaryViewer({ response }: Props) {
       </p>
       <div>
         <Button variant="border" size="sm" onClick={() => saveResponse.mutate()}>
-          Save to File
+          {zh("Save to File")}
         </Button>
       </div>
     </Banner>

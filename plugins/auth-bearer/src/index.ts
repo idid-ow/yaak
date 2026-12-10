@@ -4,25 +4,24 @@ import type { CallHttpAuthenticationRequest } from "@yaakapp-internal/plugins";
 export const plugin: PluginDefinition = {
   authentication: {
     name: "bearer",
-    label: "Bearer Token",
+    label: "Bearer 令牌",
     shortLabel: "Bearer",
     args: [
       {
         type: "text",
         name: "token",
-        label: "Token",
+        label: "令牌",
         optional: true,
         password: true,
       },
       {
         type: "text",
         name: "prefix",
-        label: "Prefix",
+        label: "前缀",
         optional: true,
         placeholder: "",
         defaultValue: "Bearer",
-        description:
-          'The prefix to use for the Authorization header, which will be of the format "<PREFIX> <TOKEN>".',
+        description: "Authorization 请求头的前缀，格式为「前缀 令牌」。",
       },
     ],
     async onApply(_ctx, { values }) {

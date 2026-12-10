@@ -85,11 +85,11 @@ export function HttpAuthenticationEditor({ model }: Props) {
   const wasAuthInherited = inheritedAuth?.id !== model.id;
   if (wasAuthInherited) {
     const name = resolvedModelName(inheritedAuth);
-    const cta = inheritedAuth.model === "workspace" ? "Workspace" : name;
+    const cta = inheritedAuth.model === "workspace" ? zh("Workspace") : name;
     return (
       <EmptyStateText>
         <p>
-          Inherited from{" "}
+          {zh("Inherited from")}
           <button
             type="submit"
             className="underline hover:text-text"
@@ -232,7 +232,7 @@ function AuthenticationDisabledInput({
       rightSlot={
         <div className="px-1 flex items-center">
           <div className="rounded-full bg-surface-highlight text-xs px-1.5 py-0.5 text-text-subtle whitespace-nowrap">
-            {rendered.isPending ? "loading" : rendered.data ? "enabled" : "disabled"}
+            {rendered.isPending ? zh("Loading") : rendered.data ? zh("Enabled") : zh("Disabled")}
           </div>
         </div>
       }

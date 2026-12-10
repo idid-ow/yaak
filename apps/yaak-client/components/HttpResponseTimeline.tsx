@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type {
   AnyModel,
   HttpResponse,
@@ -40,11 +41,11 @@ function Inner({ response, viewMode }: Props) {
   // Plain text view - show all events as text in an editor
   if (viewMode === "text") {
     if (isLoading) {
-      return <div className="p-4 text-text-subtlest">Loading events...</div>;
+      return <div className="p-4 text-text-subtlest">{zh("Loading events...")}</div>;
     } else if (error) {
       return <div className="p-4 text-danger">{String(error)}</div>;
     } else if (!events || events.length === 0) {
-      return <div className="p-4 text-text-subtlest">No events recorded</div>;
+      return <div className="p-4 text-text-subtlest">{zh("No events recorded")}</div>;
     } else {
       return (
         <Editor language="timeline" defaultValue={plainText} readOnly stateKey={null} hideGutter />
@@ -59,7 +60,7 @@ function Inner({ response, viewMode }: Props) {
       error={error ? String(error) : null}
       isLoading={isLoading}
       loadingMessage="Loading events..."
-      emptyMessage="No events recorded"
+      emptyMessage={zh("No events recorded")}
       splitLayoutStorageKey="http_response_events"
       defaultRatio={0.25}
       renderRow={({ event, isActive, onClick }) => {
@@ -105,7 +106,7 @@ function EventDetails({
   const actions: EventDetailAction[] = [
     {
       key: "toggle-raw",
-      label: showRaw ? "Formatted" : "Text",
+      label: showRaw ? zh("Formatted") : zh("Text"),
       onClick: () => setShowRaw(!showRaw),
     },
   ];
@@ -148,8 +149,8 @@ function EventDetails({
     if (e.type === "header_up" || e.type === "header_down") {
       return (
         <KeyValueRows>
-          <KeyValueRow label="Header">{e.name}</KeyValueRow>
-          <KeyValueRow label="Value">{e.value}</KeyValueRow>
+          <KeyValueRow label={zh("Header")}>{e.name}</KeyValueRow>
+          <KeyValueRow label={zh("Value")}>{e.value}</KeyValueRow>
         </KeyValueRows>
       );
     }
@@ -166,15 +167,15 @@ function EventDetails({
       return (
         <KeyValueRows>
           <KeyValueRow label="URL">{fullUrl}</KeyValueRow>
-          <KeyValueRow label="Method">{e.method}</KeyValueRow>
-          <KeyValueRow label="Scheme">{e.scheme}</KeyValueRow>
-          {e.username ? <KeyValueRow label="Username">{e.username}</KeyValueRow> : null}
-          {e.password ? <KeyValueRow label="Password">{e.password}</KeyValueRow> : null}
-          <KeyValueRow label="Host">{e.host}</KeyValueRow>
-          {!isDefaultPort ? <KeyValueRow label="Port">{e.port}</KeyValueRow> : null}
-          <KeyValueRow label="Path">{e.path}</KeyValueRow>
-          {e.query ? <KeyValueRow label="Query">{e.query}</KeyValueRow> : null}
-          {e.fragment ? <KeyValueRow label="Fragment">{e.fragment}</KeyValueRow> : null}
+          <KeyValueRow label={zh("Method")}>{e.method}</KeyValueRow>
+          <KeyValueRow label={zh("Scheme")}>{e.scheme}</KeyValueRow>
+          {e.username ? <KeyValueRow label={zh("Username")}>{e.username}</KeyValueRow> : null}
+          {e.password ? <KeyValueRow label={zh("Password")}>{e.password}</KeyValueRow> : null}
+          <KeyValueRow label={zh("Host")}>{e.host}</KeyValueRow>
+          {!isDefaultPort ? <KeyValueRow label={zh("Port")}>{e.port}</KeyValueRow> : null}
+          <KeyValueRow label={zh("Path")}>{e.path}</KeyValueRow>
+          {e.query ? <KeyValueRow label={zh("Query")}>{e.query}</KeyValueRow> : null}
+          {e.fragment ? <KeyValueRow label={zh("Fragment")}>{e.fragment}</KeyValueRow> : null}
         </KeyValueRows>
       );
     }
@@ -183,8 +184,8 @@ function EventDetails({
     if (e.type === "receive_url") {
       return (
         <KeyValueRows>
-          <KeyValueRow label="HTTP Version">{e.version}</KeyValueRow>
-          <KeyValueRow label="Status">
+          <KeyValueRow label={zh("HTTP Version")}>{e.version}</KeyValueRow>
+          <KeyValueRow label={zh("Status")}>
             <HttpStatusTagRaw status={e.status} />
           </KeyValueRow>
         </KeyValueRows>
@@ -196,15 +197,15 @@ function EventDetails({
       const droppedHeaders = e.dropped_headers ?? [];
       return (
         <KeyValueRows>
-          <KeyValueRow label="Status">
+          <KeyValueRow label={zh("Status")}>
             <HttpStatusTagRaw status={e.status} />
           </KeyValueRow>
           <KeyValueRow label="Location">{e.url}</KeyValueRow>
-          <KeyValueRow label="Behavior">
+          <KeyValueRow label={zh("Behavior")}>
             {e.behavior === "drop_body" ? "Drop body, change to GET" : "Preserve method and body"}
           </KeyValueRow>
-          <KeyValueRow label="Body Dropped">{e.dropped_body ? "Yes" : "No"}</KeyValueRow>
-          <KeyValueRow label="Headers Dropped">
+          <KeyValueRow label={zh("Body Dropped")}>{e.dropped_body ? "Yes" : "No"}</KeyValueRow>
+          <KeyValueRow label={zh("Headers Dropped")}>
             {droppedHeaders.length > 0 ? droppedHeaders.join(", ") : "--"}
           </KeyValueRow>
         </KeyValueRows>
@@ -215,10 +216,12 @@ function EventDetails({
     if (e.type === "setting") {
       return (
         <KeyValueRows>
-          <KeyValueRow label="Setting">{e.name}</KeyValueRow>
-          <KeyValueRow label="Value">{e.value}</KeyValueRow>
+          <KeyValueRow label={zh("Setting")}>{e.name}</KeyValueRow>
+          <KeyValueRow label={zh("Value")}>{e.value}</KeyValueRow>
           {e.source_model != null ? (
-            <KeyValueRow label="Source">{formatSettingSource(e, settingSourceModels)}</KeyValueRow>
+            <KeyValueRow label={zh("Source")}>
+              {formatSettingSource(e, settingSourceModels)}
+            </KeyValueRow>
           ) : null}
         </KeyValueRows>
       );
@@ -233,16 +236,18 @@ function EventDetails({
     if (e.type === "dns_resolved") {
       return (
         <KeyValueRows>
-          <KeyValueRow label="Hostname">{e.hostname}</KeyValueRow>
-          <KeyValueRow label="Addresses">{e.addresses.join(", ")}</KeyValueRow>
-          <KeyValueRow label="Duration">
+          <KeyValueRow label={zh("Hostname")}>{e.hostname}</KeyValueRow>
+          <KeyValueRow label={zh("Addresses")}>{e.addresses.join(", ")}</KeyValueRow>
+          <KeyValueRow label={zh("Duration")}>
             {e.overridden ? (
               <span className="text-text-subtlest">--</span>
             ) : (
               `${String(e.duration)}ms`
             )}
           </KeyValueRow>
-          {e.overridden ? <KeyValueRow label="Source">Workspace Override</KeyValueRow> : null}
+          {e.overridden ? (
+            <KeyValueRow label={zh("Source")}>{zh("Workspace Override")}</KeyValueRow>
+          ) : null}
         </KeyValueRows>
       );
     }
@@ -376,14 +381,14 @@ function getEventDisplay(event: HttpResponseEventData): EventDisplay {
       return {
         icon: "settings",
         color: "secondary",
-        label: "Setting",
+        label: zh("Setting"),
         summary: `${event.name} = ${event.value}${sourceModel == null ? "" : ` (${sourceModel})`}`,
       };
     case "info":
       return {
         icon: "info",
         color: "secondary",
-        label: "Info",
+        label: zh("Info"),
         summary: event.message,
       };
     case "redirect": {
@@ -399,7 +404,7 @@ function getEventDisplay(event: HttpResponseEventData): EventDisplay {
       return {
         icon: "arrow_big_right_dash",
         color: "success",
-        label: "Redirect",
+        label: zh("Redirect"),
         summary: `Redirecting ${event.status} ${event.url}${dropped ? ` (${dropped})` : ""}`,
       };
     }
@@ -407,28 +412,28 @@ function getEventDisplay(event: HttpResponseEventData): EventDisplay {
       return {
         icon: "arrow_big_up_dash",
         color: "primary",
-        label: "Request",
+        label: zh("Request"),
         summary: `${event.method} ${event.path}${event.query ? `?${event.query}` : ""}${event.fragment ? `#${event.fragment}` : ""}`,
       };
     case "receive_url":
       return {
         icon: "arrow_big_down_dash",
         color: "info",
-        label: "Response",
+        label: zh("Response"),
         summary: `${event.version} ${event.status}`,
       };
     case "header_up":
       return {
         icon: "arrow_big_up_dash",
         color: "primary",
-        label: "Header",
+        label: zh("Header"),
         summary: `${event.name}: ${event.value}`,
       };
     case "header_down":
       return {
         icon: "arrow_big_down_dash",
         color: "info",
-        label: "Header",
+        label: zh("Header"),
         summary: `${event.name}: ${event.value}`,
       };
 
@@ -436,21 +441,21 @@ function getEventDisplay(event: HttpResponseEventData): EventDisplay {
       return {
         icon: "info",
         color: "secondary",
-        label: "Chunk",
+        label: zh("Chunk"),
         summary: `${formatBytes(event.bytes)} chunk sent`,
       };
     case "chunk_received":
       return {
         icon: "info",
         color: "secondary",
-        label: "Chunk",
+        label: zh("Chunk"),
         summary: `${formatBytes(event.bytes)} chunk received`,
       };
     case "dns_resolved":
       return {
         icon: "globe",
         color: event.overridden ? "success" : "secondary",
-        label: event.overridden ? "DNS Override" : "DNS",
+        label: event.overridden ? zh("DNS Override") : "DNS",
         summary: event.overridden
           ? `${event.hostname} → ${event.addresses.join(", ")} (overridden)`
           : `${event.hostname} → ${event.addresses.join(", ")} (${event.duration}ms)`,
@@ -459,7 +464,7 @@ function getEventDisplay(event: HttpResponseEventData): EventDisplay {
       return {
         icon: "info",
         color: "secondary",
-        label: "Unknown",
+        label: zh("Unknown"),
         summary: "Unknown event",
       };
   }

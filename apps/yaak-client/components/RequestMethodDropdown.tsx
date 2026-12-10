@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { HttpRequest } from "@yaakapp-internal/models";
 import { patchModel } from "@yaakapp-internal/models";
 import classNames from "classnames";
@@ -44,16 +45,16 @@ export const RequestMethodDropdown = memo(function RequestMethodDropdown({
     () => [
       {
         key: "custom",
-        label: "CUSTOM",
+        label: zh("CUSTOM"),
         leftSlot: <Icon icon="sparkles" />,
         onSelect: async () => {
           const newMethod = await showPrompt({
             id: "custom-method",
-            label: "Http Method",
-            title: "Custom Method",
-            confirmText: "Save",
-            description: "Enter a custom method name",
-            placeholder: "CUSTOM",
+            label: zh("Http Method"),
+            title: zh("Custom Method"),
+            confirmText: zh("Save"),
+            description: zh("Enter a custom method name"),
+            placeholder: zh("CUSTOM"),
           });
           if (newMethod == null) return;
           await handleChange(newMethod);

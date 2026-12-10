@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { BatchUpsertResult } from "@yaakapp-internal/models";
 import { createGlobalModel } from "@yaakapp-internal/models";
 import { router } from "./router";
@@ -12,7 +13,7 @@ export type OnboardingChoice =
   | "open_folder"
   | "clone_git";
 
-const NEW_WORKSPACE_NAME = "My Workspace";
+const NEW_WORKSPACE_NAME = zh("My Workspace");
 
 /**
  * Remembered so later surfaces can lean toward what the user came for (an importer, the

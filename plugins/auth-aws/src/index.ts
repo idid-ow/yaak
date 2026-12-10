@@ -7,39 +7,39 @@ import aws4 from "aws4";
 export const plugin: PluginDefinition = {
   authentication: {
     name: "awsv4",
-    label: "AWS Signature",
+    label: "AWS 签名",
     shortLabel: "AWS v4",
     args: [
-      { name: "accessKeyId", label: "Access Key ID", type: "text", password: true },
+      { name: "accessKeyId", label: "访问密钥 ID", type: "text", password: true },
       {
         name: "secretAccessKey",
-        label: "Secret Access Key",
+        label: "秘密访问密钥",
         type: "text",
         password: true,
       },
       {
         name: "service",
-        label: "Service Name",
+        label: "服务名称",
         type: "text",
         defaultValue: "sts",
         placeholder: "sts",
-        description: "The service that is receiving the request (sts, s3, sqs, ...)",
+        description: "接收请求的 AWS 服务，例如 sts、s3 或 sqs。",
       },
       {
         name: "region",
-        label: "Region",
+        label: "区域",
         type: "text",
         placeholder: "us-east-1",
-        description: "The region that is receiving the request (defaults to us-east-1)",
+        description: "接收请求的 AWS 区域，默认为 us-east-1。",
         optional: true,
       },
       {
         name: "sessionToken",
-        label: "Session Token",
+        label: "会话令牌",
         type: "text",
         password: true,
         optional: true,
-        description: "Only required if you are using temporary credentials",
+        description: "仅在使用临时凭据时填写。",
       },
     ],
     onApply(_ctx, { values, ...args }): CallHttpAuthenticationResponse {

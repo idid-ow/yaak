@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import type { ReactNode } from "react";
 import { Children, useCallback, useMemo, useState } from "react";
 import { useFormatText } from "../../hooks/useFormatText";
@@ -102,8 +103,8 @@ export function TextViewer({
             autoFocus
             containerClassName="bg-surface"
             size="sm"
-            placeholder={language === "json" ? "JSONPath expression" : "XPath expression"}
-            label="Filter expression"
+            placeholder={language === "json" ? zh("JSONPath expression") : zh("XPath expression")}
+            label={zh("Filter expression")}
             name="filter"
             defaultValue={filter.filterText}
             forceUpdateKey={filter.filterUpdateKey}
@@ -127,7 +128,7 @@ export function TextViewer({
                 <IconButton
                   size="xs"
                   icon="x"
-                  title="Close filter"
+                  title={zh("Close filter")}
                   iconColor="secondary"
                   onClick={filter.toggleSearch}
                   className="w-8 mr-0.5 h-auto!"
@@ -144,7 +145,7 @@ export function TextViewer({
           size="sm"
           isLoading={filterResult?.isPending ?? false}
           icon="filter"
-          title="Filter response"
+          title={zh("Filter response")}
           onClick={filter.toggleSearch}
           className="border border-border-subtle!"
         />,

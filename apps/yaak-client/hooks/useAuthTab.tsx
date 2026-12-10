@@ -1,6 +1,6 @@
 import { zh } from "../locales/zh-cn";
 import type { Folder } from "@yaakapp-internal/models";
-import { modelTypeLabel, patchModel } from "@yaakapp-internal/models";
+import { patchModel } from "@yaakapp-internal/models";
 import { HStack, Icon, InlineCode } from "@yaakapp-internal/ui";
 import { useMemo } from "react";
 import { openFolderSettings } from "../commands/openFolderSettings";
@@ -8,7 +8,6 @@ import { openWorkspaceSettings } from "../commands/openWorkspaceSettings";
 import { IconTooltip } from "../components/core/IconTooltip";
 import type { RadioDropdownProps } from "../components/core/RadioDropdown";
 import type { TabItem } from "../components/core/Tabs/Tabs";
-import { capitalize } from "../lib/capitalize";
 import { showConfirm } from "../lib/confirm";
 import { resolvedModelName } from "../lib/resolvedModelName";
 import { useHttpAuthenticationSummaries } from "./useHttpAuthentication";
@@ -47,7 +46,7 @@ export function useAuthDropdownOptions(
       value: model.authenticationType,
       items: [
         ...authentication.map((a) => ({
-          label: a.label || "UNKNOWN",
+          label: a.label || zh("Unknown authentication"),
           shortLabel: a.shortLabel,
           value: a.name,
         })),
@@ -58,11 +57,11 @@ export function useAuthDropdownOptions(
             inheritedAuth != null && inheritedAuth.authenticationType !== "none" ? (
               <HStack space={1.5}>
                 {authentication.find((a) => a.name === inheritedAuth.authenticationType)
-                  ?.shortLabel ?? "UNKNOWN"}
+                  ?.shortLabel ?? zh("Unknown authentication")}
                 <IconTooltip
                   icon="zap_off"
                   iconSize="xs"
-                  content="Authentication was inherited from an ancestor"
+                  content={zh("Authentication was inherited from an ancestor")}
                 />
               </HStack>
             ) : (
@@ -92,7 +91,10 @@ export function useAuthDropdownOptions(
           actions.push(
             { type: "separator", label: zh("Actions") },
             {
-              label: `Promote to ${capitalize(parentModel.model)}`,
+              label:
+                parentModel.model === "workspace"
+                  ? zh("Move authentication to workspace")
+                  : zh("Move authentication to folder"),
               leftSlot: (
                 <Icon icon={parentModel.model === "workspace" ? "corner_right_up" : "folder_up"} />
               ),
@@ -103,8 +105,8 @@ export function useAuthDropdownOptions(
                   confirmText: zh("Promote"),
                   description: (
                     <>
-                      Move authentication config to{" "}
-                      <InlineCode>{resolvedModelName(parentModel)}</InlineCode>?
+                      将当前认证配置移至「<InlineCode>{resolvedModelName(parentModel)}</InlineCode>
+                      」？
                     </>
                   ),
                 });
@@ -138,7 +140,10 @@ export function useAuthDropdownOptions(
             actions.push({ type: "separator", label: zh("Actions") });
           }
           actions.push({
-            label: `Copy from ${modelTypeLabel(ancestorWithAuth)}`,
+            label:
+              ancestorWithAuth.model === "workspace"
+                ? zh("Copy authentication from workspace")
+                : zh("Copy authentication from folder"),
             leftSlot: (
               <Icon
                 icon={ancestorWithAuth.model === "workspace" ? "corner_right_down" : "folder_down"}
@@ -151,12 +156,8 @@ export function useAuthDropdownOptions(
                 confirmText: zh("Copy"),
                 description: (
                   <>
-                    {zh("Copy")}{" "}
-                    {authentication.find((a) => a.name === ancestorWithAuth.authenticationType)
-                      ?.label ?? "authentication"}{" "}
-                    config from <InlineCode>{resolvedModelName(ancestorWithAuth)}</InlineCode>? This
-                    will override the current authentication but will not affect the{" "}
-                    {modelTypeLabel(ancestorWithAuth).toLowerCase()}.
+                    从「<InlineCode>{resolvedModelName(ancestorWithAuth)}</InlineCode>
+                    」复制认证配置？这会覆盖当前认证配置，来源配置会保留。
                   </>
                 ),
               });

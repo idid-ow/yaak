@@ -245,7 +245,7 @@ export async function getRedirectUrlViaExternalBrowser(
 
     // Show toast to inform user
     await ctx.toast.show({
-      message: "Opening browser for authorization...",
+      message: "正在打开浏览器以完成授权…",
       icon: "info",
       timeout: 3000,
     });

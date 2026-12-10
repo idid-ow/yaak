@@ -1,3 +1,4 @@
+import { editorSearchPhrases } from "../../../locales/zh-cn";
 import { startCompletion } from "@codemirror/autocomplete";
 import { defaultKeymap, historyField, indentWithTab } from "@codemirror/commands";
 import { foldState, forceParsing } from "@codemirror/language";
@@ -404,6 +405,7 @@ function EditorInner({
           graphQLSchema: graphQLSchema ?? null,
         });
         const extensions = [
+          EditorState.phrases.of(editorSearchPhrases),
           languageCompartment.of(langExt),
           placeholderCompartment.current.of(placeholderExt(placeholderElFromText(placeholder))),
           wrapLinesCompartment.current.of(wrapLines ? EditorView.lineWrapping : emptyExtension),

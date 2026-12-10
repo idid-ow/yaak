@@ -73,7 +73,11 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
                 ? "columns_2"
                 : "rows_2"
           }
-          title={`Change to ${workspaceLayout === "horizontal" ? "vertical" : "horizontal"} layout`}
+          title={
+            workspaceLayout === "horizontal"
+              ? zh("Switch to stacked layout")
+              : zh("Switch to side-by-side layout")
+          }
           size="sm"
           iconColor="secondary"
           onClick={() =>

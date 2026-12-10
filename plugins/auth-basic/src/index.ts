@@ -3,19 +3,19 @@ import type { PluginDefinition } from "@yaakapp/api";
 export const plugin: PluginDefinition = {
   authentication: {
     name: "basic",
-    label: "Basic Auth",
+    label: "Basic 认证",
     shortLabel: "Basic",
     args: [
       {
         type: "text",
         name: "username",
-        label: "Username",
+        label: "用户名",
         optional: true,
       },
       {
         type: "text",
         name: "password",
-        label: "Password",
+        label: "密码",
         optional: true,
         password: true,
       },

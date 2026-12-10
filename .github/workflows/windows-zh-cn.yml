@@ -35,13 +35,13 @@ jobs:
           $setup = @(Get-ChildItem -Path target -Recurse -Filter '*-setup.exe' -File)
           if ($setup.Count -ne 1) { throw "Expected one NSIS installer, found $($setup.Count)" }
           $output = New-Item -ItemType Directory -Path artifacts
-          $name = 'Yaak-ZH-CN-2026.9.1-windows-x64-setup.exe'
+          $name = 'Yaak-ZH-CN-2026.9.1-r2-windows-x64-setup.exe'
           $file = Join-Path $output.FullName $name
           Copy-Item -LiteralPath $setup[0].FullName -Destination $file
           $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  $name" | Set-Content -Encoding ascii (Join-Path $output.FullName 'SHA256SUMS.txt')
       - uses: actions/upload-artifact@v4
         with:
-          name: Yaak-ZH-CN-2026.9.1-windows-x64
+          name: Yaak-ZH-CN-2026.9.1-r2-windows-x64
           path: artifacts/*
           if-no-files-found: error
