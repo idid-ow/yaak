@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { platform } from "@yaakapp-internal/platform";
 import { useLicense } from "@yaakapp-internal/license";
 import { pluginsAtom, settingsAtom } from "@yaakapp-internal/models";
@@ -6,7 +7,6 @@ import classNames from "classnames";
 import { useAtomValue } from "jotai";
 import { useKeyPressEvent } from "react-use";
 import { appInfo } from "../../lib/appInfo";
-import { capitalize } from "../../lib/capitalize";
 import { CountBadge } from "../core/CountBadge";
 import { TabContent, type TabItem, Tabs } from "../core/Tabs/Tabs";
 import { SettingsCertificates } from "./SettingsCertificates";
@@ -43,6 +43,17 @@ const tabs = [
   TAB_LICENSE,
 ] as const;
 export type SettingsTab = (typeof tabs)[number];
+
+const settingsLabels: Record<SettingsTab, string> = {
+  [TAB_GENERAL]: zh("General"),
+  [TAB_THEME]: zh("Theme"),
+  [TAB_INTERFACE]: zh("Interface"),
+  [TAB_SHORTCUTS]: zh("Shortcuts"),
+  [TAB_PLUGINS]: zh("Plugins"),
+  [TAB_CERTIFICATES]: zh("Certificates"),
+  [TAB_PROXY]: zh("Proxy"),
+  [TAB_LICENSE]: zh("License"),
+};
 export type SettingsTabWithSubtab = SettingsTab | `${SettingsTab}:${string}`;
 
 export default function Settings({ tab, hide }: Props) {
@@ -79,7 +90,9 @@ export default function Settings({ tab, hide }: Props) {
             justifyContent="center"
             className="w-full h-full grid grid-cols-[1fr_auto] pointer-events-none"
           >
-            <div className={classNames(platform.osType() === "macos" ? "text-center" : "pl-2")}>Settings</div>
+            <div className={classNames(platform.osType() === "macos" ? "text-center" : "pl-2")}>
+              {zh("Settings")}
+            </div>
           </HStack>
         </HeaderSize>
       )}
@@ -88,42 +101,40 @@ export default function Settings({ tab, hide }: Props) {
         defaultValue={mainTab}
         addBorders
         tabListClassName="min-w-40 bg-surface x-theme-sidebar border-r border-border pl-3"
-        label="Settings"
-        tabs={tabs.map(
-          (value): TabItem => ({
-            value,
-            label: capitalize(value),
-            hidden: !appInfo.featureLicense && value === TAB_LICENSE,
-            leftSlot:
-              value === TAB_GENERAL ? (
-                <Icon icon="settings" className="text-secondary" />
-              ) : value === TAB_THEME ? (
-                <Icon icon="palette" className="text-secondary" />
-              ) : value === TAB_INTERFACE ? (
-                <Icon icon="columns_2" className="text-secondary" />
-              ) : value === TAB_SHORTCUTS ? (
-                <Icon icon="keyboard" className="text-secondary" />
-              ) : value === TAB_CERTIFICATES ? (
-                <Icon icon="shield_check" className="text-secondary" />
-              ) : value === TAB_PROXY ? (
-                <Icon icon="wifi" className="text-secondary" />
-              ) : value === TAB_PLUGINS ? (
-                <Icon icon="puzzle" className="text-secondary" />
-              ) : value === TAB_LICENSE ? (
-                <Icon icon="key_round" className="text-secondary" />
-              ) : null,
-            rightSlot:
-              value === TAB_CERTIFICATES ? (
-                <CountBadge count={settings.clientCertificates.length} />
-              ) : value === TAB_PLUGINS ? (
-                <CountBadge count={plugins.filter((p) => p.source !== "bundled").length} />
-              ) : value === TAB_PROXY && settings.proxy?.type === "enabled" ? (
-                <CountBadge count />
-              ) : value === TAB_LICENSE && licenseCheck.check.data?.status === "personal_use" ? (
-                <CountBadge count color="notice" />
-              ) : null,
-          }),
-        )}
+        label={zh("Settings")}
+        tabs={tabs.map((value): TabItem => ({
+          value,
+          label: settingsLabels[value],
+          hidden: !appInfo.featureLicense && value === TAB_LICENSE,
+          leftSlot:
+            value === TAB_GENERAL ? (
+              <Icon icon="settings" className="text-secondary" />
+            ) : value === TAB_THEME ? (
+              <Icon icon="palette" className="text-secondary" />
+            ) : value === TAB_INTERFACE ? (
+              <Icon icon="columns_2" className="text-secondary" />
+            ) : value === TAB_SHORTCUTS ? (
+              <Icon icon="keyboard" className="text-secondary" />
+            ) : value === TAB_CERTIFICATES ? (
+              <Icon icon="shield_check" className="text-secondary" />
+            ) : value === TAB_PROXY ? (
+              <Icon icon="wifi" className="text-secondary" />
+            ) : value === TAB_PLUGINS ? (
+              <Icon icon="puzzle" className="text-secondary" />
+            ) : value === TAB_LICENSE ? (
+              <Icon icon="key_round" className="text-secondary" />
+            ) : null,
+          rightSlot:
+            value === TAB_CERTIFICATES ? (
+              <CountBadge count={settings.clientCertificates.length} />
+            ) : value === TAB_PLUGINS ? (
+              <CountBadge count={plugins.filter((p) => p.source !== "bundled").length} />
+            ) : value === TAB_PROXY && settings.proxy?.type === "enabled" ? (
+              <CountBadge count />
+            ) : value === TAB_LICENSE && licenseCheck.check.data?.status === "personal_use" ? (
+              <CountBadge count color="notice" />
+            ) : null,
+        }))}
       >
         <TabContent value={TAB_GENERAL} className="overflow-y-auto h-full px-6 py-4!">
           <SettingsGeneral />

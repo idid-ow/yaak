@@ -1,0 +1,27 @@
+{
+  "productName": "Yaak ZH-CN",
+  "mainBinaryName": "yaak-zh-cn",
+  "version": "2026.9.1",
+  "identifier": "app.yaak.desktop.zhcn",
+  "build": {
+    "beforeBuildCommand": "npm --prefix ../.. run build && npm --prefix ../.. run vendor"
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["yaak-zh-cn"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "license": "MIT",
+    "shortDescription": "Yaak 简体中文版",
+    "windows": {
+      "nsis": {
+        "languages": ["SimpChinese"],
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

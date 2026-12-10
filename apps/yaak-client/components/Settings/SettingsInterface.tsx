@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { platform } from "@yaakapp-internal/platform";
 import { useFonts } from "@yaakapp-internal/fonts";
 import { useLicense } from "@yaakapp-internal/license";
@@ -32,7 +33,7 @@ const fontSizeOptions = [
 ].map((n) => ({ label: `${n}`, value: `${n}` }));
 
 const keymaps: { value: EditorKeymap; label: string }[] = [
-  { value: "default", label: "Default" },
+  { value: "default", label: zh("Default") },
   { value: "vim", label: "Vim" },
   { value: "vscode", label: "VSCode" },
   { value: "emacs", label: "Emacs" },
@@ -50,14 +51,14 @@ export function SettingsInterface() {
   return (
     <VStack space={1.5} className="mb-4">
       <div className="mb-3">
-        <Heading>Interface</Heading>
-        <p className="text-text-subtle">Tweak settings related to the user interface.</p>
+        <Heading>{zh("Interface")}</Heading>
+        <p className="text-text-subtle">{zh("Tweak settings related to the user interface.")}</p>
       </div>
       <SettingsList className="space-y-8">
-        <SettingsSection title="Workspaces">
+        <SettingsSection title={zh("Workspaces")}>
           <SettingRowSelect
-            title="Open workspace behavior"
-            description="Choose what happens when opening another workspace."
+            title={zh("Open workspace behavior")}
+            description={zh("Choose what happens when opening another workspace.")}
             name="switchWorkspaceBehavior"
             value={
               settings.openWorkspaceNewWindow === true
@@ -72,28 +73,28 @@ export function SettingsInterface() {
               else await patchModel(settings, { openWorkspaceNewWindow: null });
             }}
             options={[
-              { label: "Always ask", value: "ask" },
-              { label: "Open in current window", value: "current" },
-              { label: "Open in new window", value: "new" },
+              { label: zh("Always ask"), value: "ask" },
+              { label: zh("Open in current window"), value: "current" },
+              { label: zh("Open in new window"), value: "new" },
             ]}
           />
         </SettingsSection>
 
-        <SettingsSection title="Fonts">
+        <SettingsSection title={zh("Fonts")}>
           <SettingRow
-            title="Interface font"
-            description="Font used for Yaak interface controls."
+            title={zh("Interface font")}
+            description={zh("Font used for Yaak interface controls.")}
             controlClassName="gap-1"
           >
             {fonts.data && (
               <SettingSelectControl
                 name="uiFont"
-                label="Interface font"
+                label={zh("Interface font")}
                 selectClassName="w-72!"
                 value={settings.interfaceFont ?? NULL_FONT_VALUE}
                 defaultValue={NULL_FONT_VALUE}
                 options={[
-                  { label: "System default", value: NULL_FONT_VALUE },
+                  { label: zh("System default"), value: NULL_FONT_VALUE },
                   ...fonts.data.uiFonts.map((f) => ({ label: f, value: f })),
                   ...fonts.data.editorFonts.map((f) => ({ label: f, value: f })),
                 ]}
@@ -105,7 +106,7 @@ export function SettingsInterface() {
             )}
             <SettingSelectControl
               name="interfaceFontSize"
-              label="Interface Font Size"
+              label={zh("Interface Font Size")}
               selectClassName="w-20!"
               value={`${settings.interfaceFontSize}`}
               defaultValue="14"
@@ -115,19 +116,19 @@ export function SettingsInterface() {
           </SettingRow>
 
           <SettingRow
-            title="Editor font"
-            description="Font used in request and response editors."
+            title={zh("Editor font")}
+            description={zh("Font used in request and response editors.")}
             controlClassName="gap-1"
           >
             {fonts.data && (
               <SettingSelectControl
                 name="editorFont"
-                label="Editor font"
+                label={zh("Editor font")}
                 selectClassName="w-72!"
                 value={settings.editorFont ?? NULL_FONT_VALUE}
                 defaultValue={NULL_FONT_VALUE}
                 options={[
-                  { label: "System default", value: NULL_FONT_VALUE },
+                  { label: zh("System default"), value: NULL_FONT_VALUE },
                   ...fonts.data.editorFonts.map((f) => ({ label: f, value: f })),
                 ]}
                 onChange={async (v) => {
@@ -138,7 +139,7 @@ export function SettingsInterface() {
             )}
             <SettingSelectControl
               name="editorFontSize"
-              label="Editor Font Size"
+              label={zh("Editor Font Size")}
               selectClassName="w-20!"
               value={`${settings.editorFontSize}`}
               defaultValue="12"
@@ -152,36 +153,38 @@ export function SettingsInterface() {
           </SettingRow>
         </SettingsSection>
 
-        <SettingsSection title="Editor">
+        <SettingsSection title={zh("Editor")}>
           <ModelSettingRowSelect
             model={settings}
             modelKey="editorKeymap"
-            title="Editor keymap"
-            description="Keyboard shortcut preset used by text editors."
+            title={zh("Editor keymap")}
+            description={zh("Keyboard shortcut preset used by text editors.")}
             options={keymaps}
           />
           <ModelSettingRowBoolean
             model={settings}
             modelKey="editorSoftWrap"
-            title="Wrap editor lines"
-            description="Wrap long lines in request and response editors."
+            title={zh("Wrap editor lines")}
+            description={zh("Wrap long lines in request and response editors.")}
           />
           <ModelSettingRowBoolean
             model={settings}
             modelKey="coloredMethods"
-            title="Colorize request methods"
-            description="Use method-specific colors for HTTP request methods."
+            title={zh("Colorize request methods")}
+            description={zh("Use method-specific colors for HTTP request methods.")}
           />
         </SettingsSection>
 
-        <SettingsSection title="Window">
+        <SettingsSection title={zh("Window")}>
           <NativeTitlebarSetting settings={settings} />
           {platform.osType() !== "macos" && (
             <ModelSettingRowBoolean
               model={settings}
               modelKey="hideWindowControls"
-              title="Hide window controls"
-              description="Hide the close, maximize, and minimize controls on Windows or Linux."
+              title={zh("Hide window controls")}
+              description={zh(
+                "Hide the close, maximize, and minimize controls on Windows or Linux.",
+              )}
             />
           )}
         </SettingsSection>
@@ -199,15 +202,15 @@ function NativeTitlebarSetting({ settings }: { settings: Settings }) {
 
   return (
     <SettingRow
-      title="Native title bar"
-      description="Use the operating system's standard title bar and window controls."
+      title={zh("Native title bar")}
+      description={zh("Use the operating system's standard title bar and window controls.")}
       controlClassName="gap-2"
     >
       <Checkbox
         hideLabel
         size="md"
         checked={nativeTitlebar}
-        title="Native title bar"
+        title={zh("Native title bar")}
         onChange={setNativeTitlebar}
       />
       {settings.useNativeTitlebar !== nativeTitlebar && (
@@ -219,7 +222,7 @@ function NativeTitlebarSetting({ settings }: { settings: Settings }) {
             await rpc("cmd_restart");
           }}
         >
-          Apply and Restart
+          {zh("Apply and Restart")}
         </Button>
       )}
     </SettingRow>
@@ -233,28 +236,28 @@ function LicenseSettings({ settings }: { settings: Settings }) {
   }
 
   return (
-    <SettingsSection title="License">
+    <SettingsSection title={zh("License")}>
       <SettingRowBoolean
         checked={settings.hideLicenseBadge}
-        title="Hide personal use badge"
-        description="Hide the personal-use badge from the interface."
+        title={zh("Hide personal use badge")}
+        description={zh("Hide the personal-use badge from the interface.")}
         onChange={async (hideLicenseBadge) => {
           if (hideLicenseBadge) {
             const confirmed = await showConfirm({
               id: "hide-license-badge",
-              title: "Confirm Personal Use",
-              confirmText: "Confirm",
+              title: zh("Confirm Personal Use"),
+              confirmText: zh("Confirm"),
               description: (
                 <VStack space={3}>
-                  <p>Hey there 👋🏼</p>
+                  <p>{zh("Hey there 👋🏼")}</p>
                   <p>
-                    Yaak is free for personal projects and learning.{" "}
-                    <strong>If you’re using Yaak at work, a license is required.</strong>
+                    {zh("Yaak is free for personal projects and learning.")}{" "}
+                    <strong>{zh("If you’re using Yaak at work, a license is required.")}</strong>
                   </p>
                   <p>
-                    Licenses help keep Yaak independent and sustainable.{" "}
+                    {zh("Licenses help keep Yaak independent and sustainable.")}{" "}
                     <Link href={pricingUrl("app.license.badge-hide-confirm")}>
-                      Purchase a License →
+                      {zh("Purchase a License →")}
                     </Link>
                   </p>
                 </VStack>

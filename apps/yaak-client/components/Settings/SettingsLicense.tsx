@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { useLicense } from "@yaakapp-internal/license";
 import { Banner, HStack, Icon, VStack } from "@yaakapp-internal/ui";
 import { differenceInDays } from "date-fns";
@@ -35,7 +36,7 @@ function SettingsLicenseCmp() {
 
     switch (check.data.status) {
       case "active":
-        return <Banner color="success">Your license is active 🥳</Banner>;
+        return <Banner color="success">{zh("Your license is active 🥳")}</Banner>;
 
       case "trialing":
         return (
@@ -46,11 +47,11 @@ function SettingsLicenseCmp() {
               </strong>{" "}
               left to evaluate Yaak for commercial use.
               <br />
-              <span className="opacity-50">Personal use is always free, forever.</span>
+              <span className="opacity-50">{zh("Personal use is always free, forever.")}</span>
               <Separator className="my-2" />
               <div className="flex flex-wrap items-center gap-x-2 text-sm text-notice">
                 <Link noUnderline href={pricingUrl(`app.license.learn.${check.data.status}`)}>
-                  Learn More
+                  {zh("Learn More")}
                 </Link>
               </div>
             </p>
@@ -61,16 +62,17 @@ function SettingsLicenseCmp() {
         return (
           <Banner color="notice" className="max-w-lg">
             <p className="w-full">
-              Your commercial-use trial has ended.
+              {zh("Your commercial-use trial has ended.")}
               <br />
               <span className="opacity-50">
-                You may continue using Yaak for personal use only.
-                <br />A license is required for commercial use.
+                {zh("You may continue using Yaak for personal use only.")}
+                <br />
+                {zh("A license is required for commercial use.")}
               </span>
               <Separator className="my-2" />
               <div className="flex flex-wrap items-center gap-x-2 text-sm text-notice">
                 <Link noUnderline href={pricingUrl(`app.license.learn.${check.data.status}`)}>
-                  Learn More
+                  {zh("Learn More")}
                 </Link>
               </div>
             </p>
@@ -80,8 +82,8 @@ function SettingsLicenseCmp() {
       case "inactive":
         return (
           <Banner color="danger">
-            Your license is invalid. Please <Link href="https://yaak.app/dashboard">Sign In</Link>{" "}
-            for more details
+            Your license is invalid. Please{" "}
+            <Link href="https://yaak.app/dashboard">{zh("Sign In")}</Link> for more details
           </Banner>
         );
 
@@ -90,12 +92,12 @@ function SettingsLicenseCmp() {
           <Banner color="notice">
             Your license expired{" "}
             <strong>{formatDate(check.data.data.periodEnd, "MMMM dd, yyyy")}</strong>. Please{" "}
-            <Link href="https://yaak.app/dashboard">Resubscribe</Link> to continue receiving
+            <Link href="https://yaak.app/dashboard">{zh("Resubscribe")}</Link> to continue receiving
             updates.
             {check.data.data.changesUrl && (
               <>
                 <br />
-                <Link href={check.data.data.changesUrl}>What's new in latest builds</Link>
+                <Link href={check.data.data.changesUrl}>{zh("What's new in latest builds")}</Link>
               </>
             )}
           </Banner>
@@ -104,10 +106,10 @@ function SettingsLicenseCmp() {
       case "past_due":
         return (
           <Banner color="danger">
-            <strong>Your payment method needs attention.</strong>
+            <strong>{zh("Your payment method needs attention.")}</strong>
             <br />
             To re-activate your license, please{" "}
-            <Link href={check.data.data.billingUrl}>update your billing info</Link>.
+            <Link href={check.data.data.billingUrl}>{zh("update your billing info")}</Link>.
           </Banner>
         );
 
@@ -130,31 +132,35 @@ function SettingsLicenseCmp() {
       {check.data?.status === "active" ? (
         <HStack space={2}>
           <Button variant="border" color="secondary" size="sm" onClick={() => deactivate.mutate()}>
-            Deactivate License
+            {zh("Deactivate License")}
           </Button>
           <Button
             color="secondary"
             size="sm"
-            onClick={() => platform.openUrl("https://yaak.app/dashboard?intent=app.license.support")}
+            onClick={() =>
+              platform.openUrl("https://yaak.app/dashboard?intent=app.license.support")
+            }
             rightSlot={<Icon icon="external_link" />}
           >
-            Direct Support
+            {zh("Direct Support")}
           </Button>
         </HStack>
       ) : (
         <HStack space={2}>
           <Button variant="border" color="secondary" size="sm" onClick={toggleActivateFormVisible}>
-            Activate License
+            {zh("Activate License")}
           </Button>
           <Button
             size="sm"
             color="primary"
             rightSlot={<Icon icon="external_link" />}
             onClick={() =>
-              platform.openUrl(pricingUrl(`app.license.purchase.${check.data?.status ?? "unknown"}`))
+              platform.openUrl(
+                pricingUrl(`app.license.purchase.${check.data?.status ?? "unknown"}`),
+              )
             }
           >
-            Purchase License
+            {zh("Purchase License")}
           </Button>
         </HStack>
       )}
@@ -172,13 +178,13 @@ function SettingsLicenseCmp() {
         >
           <PlainInput
             autoFocus
-            label="License Key"
+            label={zh("License Key")}
             name="key"
             onChange={setKey}
             placeholder="YK1-XXXXX-XXXXX-XXXXX-XXXXX"
           />
           <Button type="submit" color="primary" size="sm" isLoading={activate.isPending}>
-            Submit
+            {zh("Submit")}
           </Button>
         </VStack>
       )}

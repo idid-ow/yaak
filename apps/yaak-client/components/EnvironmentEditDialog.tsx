@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { Environment, Workspace } from "@yaakapp-internal/models";
 import { duplicateModel, patchModel } from "@yaakapp-internal/models";
 import type { TreeHandle, TreeNode, TreeProps } from "@yaakapp-internal/ui";
@@ -80,8 +81,9 @@ export function EnvironmentEditDialog({ initialEnvironmentId, setRef }: Props) {
           {baseEnvironments.length > 1 ? (
             <div className="p-3">
               <Banner color="notice">
-                There are multiple base environments for this workspace. Please delete the
-                environments you no longer need.
+                {zh(
+                  "There are multiple base environments for this workspace. Please delete the environments you no longer need.",
+                )}
               </Banner>
             </div>
           ) : (
@@ -90,7 +92,8 @@ export function EnvironmentEditDialog({ initialEnvironmentId, setRef }: Props) {
           {selectedEnvironment == null ? (
             <div className="p-3 mt-10">
               <Banner color="danger">
-                Failed to find selected environment <InlineCode>{selectedEnvironmentId}</InlineCode>
+                {zh("Failed to find selected environment")}{" "}
+                <InlineCode>{selectedEnvironmentId}</InlineCode>
               </Banner>
             </div>
           ) : (
@@ -237,7 +240,7 @@ function EnvironmentEditDialogSidebar({
     (items: TreeModel[]): ContextMenuProps["items"] => {
       const environment = items[0];
       const addEnvironmentItem: DropdownItem = {
-        label: "Create Sub Environment",
+        label: zh("Create Sub Environment"),
         leftSlot: <Icon icon="plus" />,
         onSelect: handleCreateSubEnvironment,
       };
@@ -256,7 +259,7 @@ function EnvironmentEditDialogSidebar({
 
       const menuItems: DropdownItem[] = [
         {
-          label: "Rename",
+          label: zh("Rename"),
           leftSlot: <Icon icon="pencil" />,
           hidden: isBaseEnvironment(environment) || !singleEnvironment,
           hotKeyAction: "sidebar.selected.rename",
@@ -268,7 +271,7 @@ function EnvironmentEditDialogSidebar({
           },
         },
         {
-          label: "Duplicate",
+          label: zh("Duplicate"),
           leftSlot: <Icon icon="copy" />,
           hidden: isBaseEnvironment(environment),
           hotKeyAction: "sidebar.selected.duplicate",
@@ -276,7 +279,7 @@ function EnvironmentEditDialogSidebar({
           onSelect: () => handleDuplicateSelected(items),
         },
         {
-          label: environment.color ? "Change Color" : "Assign Color",
+          label: environment.color ? zh("Change Color") : zh("Assign Color"),
           leftSlot: <Icon icon="palette" />,
           hidden: isBaseEnvironment(environment) || !singleEnvironment,
           onSelect: async () => showColorPicker(environment),
@@ -292,7 +295,7 @@ function EnvironmentEditDialogSidebar({
         },
         {
           color: "danger",
-          label: "Delete",
+          label: zh("Delete"),
           hotKeyAction: "sidebar.selected.delete",
           hotKeyLabelOnly: true,
           hidden: !canDeleteEnvironment,
@@ -463,7 +466,7 @@ function ItemRightSlot({ item }: { item: TreeModel }) {
           iconSize="sm"
           icon="plus_circle"
           className="opacity-50 hover:opacity-100"
-          title="Add Sub-Environment"
+          title={zh("Add Sub-Environment")}
           onClick={handleCreateSubEnvironment}
         />
       )}
@@ -487,7 +490,7 @@ function ItemInner({ item }: { item: TreeModel }) {
 function getEditOptions(item: TreeModel) {
   const options: ReturnType<NonNullable<TreeProps<TreeModel>["getEditOptions"]>> = {
     defaultValue: item.name,
-    placeholder: "Name",
+    placeholder: zh("Name"),
     async onChange(item, name) {
       await patchModel(item, { name });
     },

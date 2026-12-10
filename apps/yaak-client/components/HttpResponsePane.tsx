@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { HttpResponse, HttpResponseEvent } from "@yaakapp-internal/models";
 import { Banner, HStack, Icon, LoadingIcon, VStack } from "@yaakapp-internal/ui";
 import classNames from "classnames";
@@ -88,26 +89,26 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
     () => [
       {
         value: TAB_BODY,
-        label: "Response",
+        label: zh("Response"),
         options: {
           value: viewMode,
           onChange: setViewMode,
           items: [
-            { label: "Response", value: "pretty" },
+            { label: zh("Response"), value: "pretty" },
             ...(mimeType?.startsWith("image")
               ? []
-              : [{ label: "Response (Raw)", shortLabel: "Raw", value: "raw" }]),
+              : [{ label: zh("Response (Raw)"), shortLabel: zh("Raw"), value: "raw" }]),
           ],
           itemsAfter: [
             {
-              label: "Save to File",
+              label: zh("Save to File"),
               onSelect: saveResponse.mutate,
               leftSlot: <Icon icon="save" />,
               hidden: activeResponse == null || !!activeResponse.error,
               disabled: activeResponse?.state !== "closed" && (activeResponse?.status ?? 0) >= 100,
             },
             {
-              label: "Copy Body",
+              label: zh("Copy Body"),
               onSelect: copyResponse.mutate,
               leftSlot: <Icon icon="copy" />,
               hidden: activeResponse == null || !!activeResponse.error,
@@ -118,13 +119,13 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
       },
       {
         value: TAB_REQUEST,
-        label: "Request",
+        label: zh("Request"),
         rightSlot:
           (activeResponse?.requestContentLength ?? 0) > 0 ? <CountBadge count={true} /> : null,
       },
       {
         value: TAB_HEADERS,
-        label: "Headers",
+        label: zh("Headers"),
         rightSlot: (
           <CountBadge
             count={activeResponse?.requestHeaders.length ?? 0}
@@ -135,7 +136,7 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
       },
       {
         value: TAB_COOKIES,
-        label: "Cookies",
+        label: zh("Cookies"),
         rightSlot:
           cookieCounts.sent > 0 || cookieCounts.received > 0 ? (
             <CountBadge count={cookieCounts.sent} count2={cookieCounts.received} showZero />
@@ -148,8 +149,8 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
           value: timelineViewMode,
           onChange: (v) => setTimelineViewMode((v as TimelineViewMode) ?? "timeline"),
           items: [
-            { label: "Timeline", value: "timeline" },
-            { label: "Timeline (Text)", shortLabel: "Timeline", value: "text" },
+            { label: zh("Timeline"), value: "timeline" },
+            { label: zh("Timeline (Text)"), shortLabel: zh("Timeline"), value: "text" },
           ],
         },
       },
@@ -225,7 +226,7 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
                     content={
                       <VStack alignItems="start" space={1} className="text-xs">
                         <span className="font-medium text-warning">
-                          Redirect changed this request
+                          {zh("Redirect changed this request")}
                         </span>
                         {redirectDropWarning.droppedBodyCount > 0 && (
                           <span>
@@ -237,13 +238,13 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
                         )}
                         {redirectDropWarning.droppedHeaders.length > 0 && (
                           <span>
-                            Headers dropped:{" "}
+                            {zh("Headers dropped:")}{" "}
                             <span className="font-mono">
                               {redirectDropWarning.droppedHeaders.join(", ")}
                             </span>
                           </span>
                         )}
-                        <span className="text-text-subtle">See Timeline for details.</span>
+                        <span className="text-text-subtle">{zh("See Timeline for details.")}</span>
                       </VStack>
                     }
                   >
@@ -283,7 +284,7 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
             {/* Show tabs if we have any data (headers, body, etc.) even if there's an error */}
             <Tabs
               tabs={tabs}
-              label="Response"
+              label={zh("Response")}
               className="ml-3 mr-3 mb-3 min-h-0 flex-1"
               tabListClassName="mt-0.5 -mb-1.5"
               storageKey="http_response_tabs"
@@ -298,16 +299,16 @@ export function HttpResponsePane({ style, className, activeRequestId }: Props) {
                           <VStack space={3}>
                             <HStack space={3}>
                               <LoadingIcon className="text-text-subtlest" />
-                              Sending Request
+                              {zh("Sending Request")}
                             </HStack>
                             <Button size="sm" variant="border" onClick={() => cancel.mutate()}>
-                              Cancel
+                              {zh("Cancel")}
                             </Button>
                           </VStack>
                         </EmptyStateText>
                       ) : activeResponse.state === "closed" &&
                         (activeResponse.contentLength ?? 0) === 0 ? (
-                        <EmptyStateText>Empty</EmptyStateText>
+                        <EmptyStateText>{zh("Empty")}</EmptyStateText>
                       ) : mimeType?.match(/^text\/event-stream/i) && viewMode === "pretty" ? (
                         <EventStreamViewer response={activeResponse} />
                       ) : mimeType?.match(/^image\/svg/) ? (
@@ -429,7 +430,7 @@ function EnsureCompleteResponse({
   }
 
   if (bodyUrl.data == null) {
-    return <div>Empty response body</div>;
+    return <div>{zh("Empty response body")}</div>;
   }
 
   return <Component bodyUrl={bodyUrl.data} />;

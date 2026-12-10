@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import { useMemo } from "react";
 import { CountBadge } from "../components/core/CountBadge";
 import type { TabItem } from "../components/core/Tabs/Tabs";
@@ -22,7 +23,7 @@ export function useHeadersTab<T extends string>(
 
     const tab: TabItem = {
       value: tabValue,
-      label: label ?? "Headers",
+      label: label ?? zh("Headers"),
       rightSlot: <CountBadge count={numHeaders} />,
     };
 

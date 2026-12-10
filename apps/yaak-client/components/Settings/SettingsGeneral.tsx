@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { patchModel, settingsAtom } from "@yaakapp-internal/models";
 import { Heading, VStack } from "@yaakapp-internal/ui";
 import { useAtomValue } from "jotai";
@@ -36,36 +37,36 @@ export function SettingsGeneral() {
   return (
     <VStack space={1.5} className="mb-4">
       <div>
-        <Heading>General</Heading>
+        <Heading>{zh("General")}</Heading>
         <p className="text-text-subtle">
-          Configure general settings for update behavior and more.
+          {zh("Configure general settings for update behavior and more.")}
         </p>
       </div>
       <div className="mt-3 mb-5">
-        <CommercialUseBanner source="settings-general" title="Using Yaak for work?" />
+        <CommercialUseBanner source="settings-general" title={zh("Using Yaak for work?")} />
       </div>
       <SettingsList className="space-y-8">
         <CargoFeature feature="updater">
-          <SettingsSection title="Updates">
+          <SettingsSection title={zh("Updates")}>
             <SettingRow
-              title="Update Channel"
-              description="Choose whether Yaak should use stable releases or beta releases."
+              title={zh("Update Channel")}
+              description={zh("Choose whether Yaak should use stable releases or beta releases.")}
             >
               <div className="grid grid-cols-[12rem_auto] gap-1">
                 <ModelSettingSelectControl
                   model={settings}
                   modelKey="updateChannel"
-                  label="Update Channel"
+                  label={zh("Update Channel")}
                   selectClassName="w-full!"
                   options={[
-                    { label: "Stable", value: "stable" },
-                    { label: "Beta", value: "beta" },
+                    { label: zh("Stable"), value: "stable" },
+                    { label: zh("Beta"), value: "beta" },
                   ]}
                 />
                 <IconButton
                   variant="border"
                   size="sm"
-                  title="Check for updates"
+                  title={zh("Check for updates")}
                   icon="refresh"
                   spin={checkForUpdates.isPending}
                   onClick={() => checkForUpdates.mutateAsync()}
@@ -74,37 +75,39 @@ export function SettingsGeneral() {
             </SettingRow>
 
             <SettingRowSelect
-              title="Update Behavior"
-              description="Choose whether updates are installed automatically or manually."
+              title={zh("Update Behavior")}
+              description={zh("Choose whether updates are installed automatically or manually.")}
               name="autoupdate"
               value={settings.autoupdate ? "auto" : "manual"}
-              onChange={(v) =>
-                patchModel(settings, { autoupdate: v === "auto" })
-              }
+              onChange={(v) => patchModel(settings, { autoupdate: v === "auto" })}
               options={[
-                { label: "Automatic", value: "auto" },
-                { label: "Manual", value: "manual" },
+                { label: zh("Automatic"), value: "auto" },
+                { label: zh("Manual"), value: "manual" },
               ]}
             />
 
             <ModelSettingRowBoolean
               model={settings}
               modelKey="autoDownloadUpdates"
-              title="Automatically download updates"
-              description="Download Yaak updates in the background so they are ready to install."
+              title={zh("Automatically download updates")}
+              description={zh(
+                "Download Yaak updates in the background so they are ready to install.",
+              )}
               disabled={!settings.autoupdate}
             />
 
             <ModelSettingRowBoolean
               model={settings}
               modelKey="checkNotifications"
-              title="Check for notifications"
-              description="Periodically ping Yaak servers to check for relevant notifications."
+              title={zh("Check for notifications")}
+              description={zh(
+                "Periodically ping Yaak servers to check for relevant notifications.",
+              )}
             />
 
             <SettingRowBoolean
-              title="Send anonymous usage statistics"
-              description="Yaak is local-first and does not collect analytics or usage data."
+              title={zh("Send anonymous usage statistics")}
+              description={zh("Yaak is local-first and does not collect analytics or usage data.")}
               disabled
               checked={false}
               onChange={() => {}}
@@ -113,10 +116,10 @@ export function SettingsGeneral() {
         </CargoFeature>
 
         <CargoFeature feature="license">
-          <SettingsSection title="Feedback">
+          <SettingsSection title={zh("Feedback")}>
             <SettingRowBoolean
-              title="Prompt for feedback"
-              description="Show rare one-time prompts asking how new features are working."
+              title={zh("Prompt for feedback")}
+              description={zh("Show rare one-time prompts asking how new features are working.")}
               checked={settings.promptFeedback}
               onChange={(promptFeedback) => patchModel(settings, { promptFeedback })}
             />
@@ -130,20 +133,18 @@ export function SettingsGeneral() {
             className="w-full p-4 max-w-xl mr-auto"
           >
             <p>
-              Workspace specific settings have moved to{" "}
-              <b>Workspace Settings</b>, accessible from the workspace switcher
-              menu.
+              工作区专属选项已移至<b>「{zh("Workspace Settings")}」</b>，可从工作区切换菜单打开。
             </p>
           </DismissibleBanner>
         )}
 
-        <SettingsSection title="App Info">
-          <SettingRow title="Version" description="Current Yaak version.">
+        <SettingsSection title={zh("App Info")}>
+          <SettingRow title={zh("Version")} description={zh("Current Yaak version.")}>
             <SettingValue value={appInfo.version} />
           </SettingRow>
           <SettingRow
-            title="Data Directory"
-            description="Where Yaak stores application data."
+            title={zh("Data Directory")}
+            description={zh("Where Yaak stores application data.")}
             controlClassName="min-w-0 max-w-[min(42rem,55vw)] gap-2"
           >
             <SettingValue
@@ -158,8 +159,8 @@ export function SettingsGeneral() {
             />
           </SettingRow>
           <SettingRow
-            title="Logs Directory"
-            description="Where Yaak writes application logs."
+            title={zh("Logs Directory")}
+            description={zh("Where Yaak writes application logs.")}
             controlClassName="min-w-0 max-w-[min(42rem,55vw)] gap-2"
           >
             <SettingValue

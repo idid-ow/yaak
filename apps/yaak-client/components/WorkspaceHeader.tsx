@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import { HStack, Icon } from "@yaakapp-internal/ui";
 import classNames from "classnames";
 import { useAtom, useAtomValue } from "jotai";
@@ -59,7 +60,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
         <ImportCurl />
         {showEncryptionSetup ? (
           <PillButton color="danger" onClick={setupOrConfigureEncryption}>
-            Enter Encryption Key
+            {zh("Enter Encryption Key")}
           </PillButton>
         ) : (
           <LicenseBadge />
@@ -81,7 +82,7 @@ export const WorkspaceHeader = memo(function WorkspaceHeader({
         />
         <IconButton
           icon="search"
-          title="Search or execute a command"
+          title={zh("Search or execute a command")}
           size="sm"
           hotkeyAction="command_palette.toggle"
           iconColor="secondary"

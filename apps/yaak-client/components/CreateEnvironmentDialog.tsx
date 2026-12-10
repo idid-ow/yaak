@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import { createWorkspaceModel } from "@yaakapp-internal/models";
 import { useId, useState } from "react";
 import { useToggle } from "../hooks/useToggle";
@@ -39,25 +40,27 @@ export function CreateEnvironmentDialog({ workspaceId, hide, onCreate }: Props) 
       }}
     >
       <PlainInput
-        label="Name"
+        label={zh("Name")}
         required
         defaultValue={name}
         onChange={setName}
-        placeholder="Production"
+        placeholder={zh("Production")}
       />
       <Checkbox
         checked={sharable}
-        title="Share this environment"
-        help="Sharable environments are included in data export and directory sync."
+        title={zh("Share this environment")}
+        help={zh("Sharable environments are included in data export and directory sync.")}
         onChange={toggleSharable}
       />
       <div>
         <Label
           htmlFor="color"
           className="mb-1.5"
-          help="Select a color to be displayed when this environment is active, to help identify it."
+          help={zh(
+            "Select a color to be displayed when this environment is active, to help identify it.",
+          )}
         >
-          Color
+          {zh("Color")}
         </Label>
         <ColorPickerWithThemeColors onChange={setColor} color={color} />
       </div>
@@ -65,7 +68,7 @@ export function CreateEnvironmentDialog({ workspaceId, hide, onCreate }: Props) 
         inline
         actions={[
           {
-            label: "Create Environment",
+            label: zh("Create Environment"),
             color: "secondary",
             form: formId,
             leftSlot: color != null ? <ColorIndicator color={color} /> : undefined,

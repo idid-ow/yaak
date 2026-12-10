@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { WebsocketEvent, WebsocketRequest } from "@yaakapp-internal/models";
 import { HStack, Icon, LoadingIcon, VStack } from "@yaakapp-internal/ui";
 import { hexy } from "hexy";
@@ -49,7 +50,9 @@ export function WebsocketResponsePane({ activeRequest }: Props) {
         )}
         <WebsocketStatusTag connection={activeConnection} />
         <span>&bull;</span>
-        <span>{events.length} Messages</span>
+        <span>
+          {events.length} {zh("Messages")}
+        </span>
       </HStack>
       <HStack space={0.5} className="ml-auto">
         <RecentWebsocketConnectionsDropdown
@@ -117,10 +120,10 @@ function WebsocketEventRow({
     messageType === "error"
       ? "alert_triangle"
       : messageType === "close" || messageType === "open"
-      ? "info"
-      : isServer
-        ? "arrow_big_down_dash"
-        : "arrow_big_up_dash";
+        ? "info"
+        : isServer
+          ? "arrow_big_down_dash"
+          : "arrow_big_up_dash";
 
   const content =
     messageType === "close" ? (
@@ -130,7 +133,7 @@ function WebsocketEventRow({
     ) : messageType === "error" ? (
       <span className="text-warning">{message}</span>
     ) : message === "" ? (
-      <em className="italic text-text-subtlest">No content</em>
+      <em className="italic text-text-subtlest">{zh("No content")}</em>
     ) : (
       <span className="text-xs">{message.slice(0, 1000)}</span>
     );
@@ -189,7 +192,7 @@ function WebsocketEventDetail({
       ? [
           {
             key: "toggle-hexdump",
-            label: hexDump ? "Show Message" : "Show Hexdump",
+            label: hexDump ? zh("Show Message") : zh("Show Hexdump"),
             onClick: () => setHexDump(!hexDump),
           },
         ]
@@ -206,7 +209,7 @@ function WebsocketEventDetail({
       />
       {!showLarge && event.message.length > 1000 * 1000 ? (
         <VStack space={2} className="italic text-text-subtlest">
-          Message previews larger than 1MB are hidden
+          {zh("Message previews larger than 1MB are hidden")}
           <div>
             <Button
               onClick={() => {
@@ -221,12 +224,12 @@ function WebsocketEventDetail({
               variant="border"
               size="xs"
             >
-              Try Showing
+              {zh("Try Showing")}
             </Button>
           </div>
         </VStack>
       ) : event.message.length === 0 ? (
-        <EmptyStateText>No Content</EmptyStateText>
+        <EmptyStateText>{zh("No Content")}</EmptyStateText>
       ) : (
         <Editor
           language={language}

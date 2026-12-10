@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import { patchModel, workspaceMetasAtom, workspacesAtom } from "@yaakapp-internal/models";
 import { Banner, HStack, InlineCode } from "@yaakapp-internal/ui";
 import { useAtomValue } from "jotai";
@@ -52,7 +53,7 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
   if (workspace == null) {
     return (
       <Banner color="danger">
-        <InlineCode>Workspace</InlineCode> not found
+        <InlineCode>{zh("Workspace")}</InlineCode> not found
       </Banner>
     );
   }
@@ -67,15 +68,15 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
   return (
     <Tabs
       defaultValue={tab ?? DEFAULT_TAB}
-      label="Folder Settings"
+      label={zh("Folder Settings")}
       className="pt-4 pb-2 px-3"
       tabListClassName="pl-4"
       addBorders
       tabs={[
-        { value: TAB_GENERAL, label: "Workspace" },
+        { value: TAB_GENERAL, label: zh("Workspace") },
         {
           value: TAB_SETTINGS,
-          label: "Settings",
+          label: zh("Settings"),
         },
         ...headersTab,
         ...authTab,
@@ -124,8 +125,8 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
           <PlainInput
             required
             hideLabel
-            placeholder="Workspace Name"
-            label="Name"
+            placeholder={zh("Workspace Name")}
+            label={zh("Name")}
             defaultValue={workspace.name}
             className="text-base! font-sans"
             onChange={(name) => patchModel(workspace, { name })}
@@ -133,7 +134,7 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
 
           <MarkdownEditor
             name="workspace-description"
-            placeholder="Workspace description"
+            placeholder={zh("Workspace description")}
             className="border border-border px-2"
             defaultValue={workspace.description}
             stateKey={`description.${workspace.id}`}
@@ -156,7 +157,7 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
               variant="border"
               size="xs"
             >
-              Delete Workspace
+              {zh("Delete Workspace")}
             </Button>
             <InlineCode className="flex gap-1 items-center text-primary pl-2.5">
               {workspaceId}
@@ -164,7 +165,7 @@ export function WorkspaceSettingsDialog({ workspaceId, hide, tab }: Props) {
                 className="opacity-70 text-primary!"
                 size="2xs"
                 iconSize="sm"
-                title="Copy workspace ID"
+                title={zh("Copy workspace ID")}
                 text={workspaceId}
               />
             </InlineCode>

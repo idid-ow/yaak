@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { Workspace } from "@yaakapp-internal/models";
 import { patchModel, settingsAtom } from "@yaakapp-internal/models";
 import { Icon, InlineCode, VStack } from "@yaakapp-internal/ui";
@@ -30,17 +31,22 @@ export function SwitchWorkspaceDialog({ hide, workspace }: Props) {
         Where would you like to open <InlineCode>{workspace.name}</InlineCode>?
       </p>
       {settings && (
-        <Checkbox checked={remember} title="Remember my choice" onChange={setRemember} />
+        <Checkbox checked={remember} title={zh("Remember my choice")} onChange={setRemember} />
       )}
       <DialogFooter
         inline
         actions={[
           {
-            label: "New Window",
+            label: zh("New Window"),
             rightSlot: <Icon icon="external_link" />,
             onClick: () => open(true),
           },
-          { label: "This Window", color: "primary", autoFocus: true, onClick: () => open(false) },
+          {
+            label: zh("This Window"),
+            color: "primary",
+            autoFocus: true,
+            onClick: () => open(false),
+          },
         ]}
       />
     </VStack>

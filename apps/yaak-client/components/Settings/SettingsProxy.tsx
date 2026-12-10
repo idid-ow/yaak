@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { patchModel, settingsAtom } from "@yaakapp-internal/models";
 import type { ProxySetting } from "@yaakapp-internal/models";
 import { Heading, InlineCode, VStack } from "@yaakapp-internal/ui";
@@ -28,18 +29,19 @@ export function SettingsProxy() {
   return (
     <VStack space={1.5} className="mb-4">
       <div className="mb-3">
-        <Heading>Proxy</Heading>
+        <Heading>{zh("Proxy")}</Heading>
         <p className="text-text-subtle">
-          Configure a proxy server for HTTP requests. Useful for corporate firewalls, debugging
-          traffic, or routing through specific infrastructure.
+          {zh(
+            "Configure a proxy server for HTTP requests. Useful for corporate firewalls, debugging traffic, or routing through specific infrastructure.",
+          )}
         </p>
       </div>
-      <CommercialUseBanner source="proxy-settings" title="Using a proxy for work?" />
+      <CommercialUseBanner source="proxy-settings" title={zh("Using a proxy for work?")} />
       <SettingsList className="space-y-8">
-        <SettingsSection title="Proxy">
+        <SettingsSection title={zh("Proxy")}>
           <SettingRowSelect
-            title="Proxy"
-            description="Choose how Yaak should discover or use proxy settings."
+            title={zh("Proxy")}
+            description={zh("Choose how Yaak should discover or use proxy settings.")}
             name="proxy"
             value={settings.proxy?.type ?? "automatic"}
             onChange={async (v) => {
@@ -52,9 +54,9 @@ export function SettingsProxy() {
               }
             }}
             options={[
-              { label: "Automatic proxy detection", value: "automatic" },
-              { label: "Custom proxy configuration", value: "enabled" },
-              { label: "No proxy", value: "disabled" },
+              { label: zh("Automatic proxy detection"), value: "automatic" },
+              { label: zh("Custom proxy configuration"), value: "enabled" },
+              { label: zh("No proxy"), value: "disabled" },
             ]}
             selectClassName="w-64!"
           />
@@ -62,21 +64,21 @@ export function SettingsProxy() {
 
         {settings.proxy?.type === "enabled" && (
           <>
-            <SettingsSection title="Custom Proxy">
+            <SettingsSection title={zh("Custom Proxy")}>
               <SettingRowBoolean
                 checked={!settings.proxy.disabled}
-                title="Enable proxy"
-                description="Temporarily disable the proxy without losing the configuration."
+                title={zh("Enable proxy")}
+                description={zh("Temporarily disable the proxy without losing the configuration.")}
                 onChange={(enabled) => patchProxy({ disabled: !enabled })}
               />
               <SettingRowText
                 name="proxyHttp"
                 title={
                   <>
-                    Proxy for <InlineCode>http://</InlineCode> traffic
+                    <InlineCode>HTTP</InlineCode> 流量代理
                   </>
                 }
-                description="Proxy host used for unencrypted HTTP traffic."
+                description={zh("Proxy host used for unencrypted HTTP traffic.")}
                 value={settings.proxy.http}
                 placeholder="localhost:9090"
                 onChange={(http) => patchProxy({ http })}
@@ -85,18 +87,18 @@ export function SettingsProxy() {
                 name="proxyHttps"
                 title={
                   <>
-                    Proxy for <InlineCode>https://</InlineCode> traffic
+                    <InlineCode>HTTPS</InlineCode> 流量代理
                   </>
                 }
-                description="Proxy host used for HTTPS traffic."
+                description={zh("Proxy host used for HTTPS traffic.")}
                 value={settings.proxy.https}
                 placeholder="localhost:9090"
                 onChange={(https) => patchProxy({ https })}
               />
               <SettingRowText
                 name="proxyBypass"
-                title="Proxy Bypass"
-                description="Comma-separated list of hosts that should bypass the proxy."
+                title={zh("Proxy Bypass")}
+                description={zh("Comma-separated list of hosts that should bypass the proxy.")}
                 value={settings.proxy.bypass}
                 placeholder="127.0.0.1, *.example.com, localhost:3000"
                 inputWidthClassName="w-96!"
@@ -104,11 +106,11 @@ export function SettingsProxy() {
               />
             </SettingsSection>
 
-            <SettingsSection title="Authentication">
+            <SettingsSection title={zh("Authentication")}>
               <SettingRowBoolean
                 checked={settings.proxy.auth != null}
-                title="Enable authentication"
-                description="Send proxy credentials with proxied requests."
+                title={zh("Enable authentication")}
+                description={zh("Send proxy credentials with proxied requests.")}
                 onChange={(enabled) =>
                   patchProxy({ auth: enabled ? { user: "", password: "" } : null })
                 }
@@ -119,8 +121,8 @@ export function SettingsProxy() {
                   <SettingRowText
                     required
                     name="proxyUser"
-                    title="User"
-                    description="Username for proxy authentication."
+                    title={zh("User")}
+                    description={zh("Username for proxy authentication.")}
                     value={settings.proxy.auth.user}
                     placeholder="myUser"
                     onChange={(user) =>
@@ -137,8 +139,8 @@ export function SettingsProxy() {
                   />
                   <SettingRowText
                     name="proxyPassword"
-                    title="Password"
-                    description="Password for proxy authentication."
+                    title={zh("Password")}
+                    description={zh("Password for proxy authentication.")}
                     value={settings.proxy.auth.password}
                     placeholder="s3cretPassw0rd"
                     type="password"

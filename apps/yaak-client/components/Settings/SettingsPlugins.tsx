@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { Plugin } from "@yaakapp-internal/models";
 import { patchModel, pluginsAtom } from "@yaakapp-internal/models";
@@ -55,18 +56,18 @@ export function SettingsPlugins({ defaultSubtab }: SettingsPluginsProps) {
     <div className="h-full">
       <Tabs
         defaultValue={defaultSubtab}
-        label="Plugins"
+        label={zh("Plugins")}
         addBorders
         tabListClassName="px-6 pt-2"
         tabs={[
-          { label: "Discover", value: "search" },
+          { label: zh("Discover"), value: "search" },
           {
-            label: "Installed",
+            label: zh("Installed"),
             value: "installed",
             rightSlot: <CountBadge count={installedPlugins.length} />,
           },
           {
-            label: "Bundled",
+            label: zh("Bundled"),
             value: "bundled",
             rightSlot: <CountBadge count={bundledPlugins.length} />,
           },
@@ -98,20 +99,20 @@ export function SettingsPlugins({ defaultSubtab }: SettingsPluginsProps) {
                       setDirectory(null);
                     }}
                   >
-                    Add Plugin
+                    {zh("Add Plugin")}
                   </Button>
                 )}
                 <IconButton
                   size="sm"
                   icon="refresh"
-                  title="Reload plugins"
+                  title={zh("Reload plugins")}
                   spin={refreshPlugins.isPending}
                   onClick={() => refreshPlugins.mutate()}
                 />
                 <IconButton
                   size="sm"
                   icon="help"
-                  title="View documentation"
+                  title={zh("View documentation")}
                   onClick={() =>
                     platform.openUrl("https://yaak.app/docs/plugin-development/plugins-quick-start")
                   }
@@ -214,7 +215,7 @@ function PluginTableRow({
         <TableCell className="py-0!">
           <Checkbox
             hideLabel
-            title={plugin?.enabled ? "Disable plugin" : "Enable plugin"}
+            title={plugin?.enabled ? zh("Disable plugin") : zh("Enable plugin")}
             checked={plugin?.enabled ?? false}
             disabled={plugin == null}
             onChange={async (enabled) => {
@@ -260,7 +261,7 @@ function PluginTableRow({
               isLoading={installPluginMutation.isPending}
               onClick={() => installPluginMutation.mutate(name)}
             >
-              Update
+              {zh("Update")}
             </Button>
           ) : plugin == null ? (
             <Button
@@ -271,18 +272,18 @@ function PluginTableRow({
               isLoading={installPluginMutation.isPending}
               onClick={() => installPluginMutation.mutate(name)}
             >
-              Install
+              {zh("Install")}
             </Button>
           ) : null}
           {showUninstall && uninstall != null && (
             <Button
               size="xs"
-              title="Uninstall plugin"
+              title={zh("Uninstall plugin")}
               variant="border"
               isLoading={uninstall.isPending}
               onClick={() => uninstall.mutate()}
             >
-              Uninstall
+              {zh("Uninstall")}
             </Button>
           )}
         </HStack>
@@ -304,8 +305,8 @@ function PluginSearch() {
       <HStack space={1.5}>
         <PlainInput
           hideLabel
-          label="Search"
-          placeholder="Search plugins..."
+          label={zh("Search")}
+          placeholder={zh("Search plugins...")}
           onChange={setQuery}
           defaultValue={query}
         />
@@ -316,14 +317,14 @@ function PluginSearch() {
             <LoadingIcon size="xl" className="text-text-subtlest" />
           </EmptyStateText>
         ) : (results.data.plugins ?? []).length === 0 ? (
-          <EmptyStateText>No plugins found</EmptyStateText>
+          <EmptyStateText>{zh("No plugins found")}</EmptyStateText>
         ) : (
           <Table scrollable>
             <TableHead>
               <TableRow>
-                <TableHeaderCell>Display Name</TableHeaderCell>
-                <TableHeaderCell>Name</TableHeaderCell>
-                <TableHeaderCell>Version</TableHeaderCell>
+                <TableHeaderCell>{zh("Display Name")}</TableHeaderCell>
+                <TableHeaderCell>{zh("Name")}</TableHeaderCell>
+                <TableHeaderCell>{zh("Version")}</TableHeaderCell>
                 <TableHeaderCell />
               </TableRow>
             </TableHead>
@@ -343,9 +344,9 @@ function InstalledPlugins({ plugins, className }: { plugins: Plugin[]; className
   return plugins.length === 0 ? (
     <div className={classNames(className, "pb-4")}>
       <EmptyStateText className="text-center">
-        Plugins extend the functionality of Yaak.
+        {zh("Plugins extend the functionality of Yaak.")}
         <br />
-        Add your first plugin to get started.
+        {zh("Add your first plugin to get started.")}
       </EmptyStateText>
     </div>
   ) : (
@@ -353,9 +354,9 @@ function InstalledPlugins({ plugins, className }: { plugins: Plugin[]; className
       <TableHead>
         <TableRow>
           <TableHeaderCell className="w-0" />
-          <TableHeaderCell>Display Name</TableHeaderCell>
-          <TableHeaderCell>Name</TableHeaderCell>
-          <TableHeaderCell>Version</TableHeaderCell>
+          <TableHeaderCell>{zh("Display Name")}</TableHeaderCell>
+          <TableHeaderCell>{zh("Name")}</TableHeaderCell>
+          <TableHeaderCell>{zh("Version")}</TableHeaderCell>
           <TableHeaderCell />
         </TableRow>
       </TableHead>
@@ -371,16 +372,16 @@ function InstalledPlugins({ plugins, className }: { plugins: Plugin[]; className
 function BundledPlugins({ plugins }: { plugins: Plugin[] }) {
   return plugins.length === 0 ? (
     <div className="pb-4">
-      <EmptyStateText className="text-center">No bundled plugins found.</EmptyStateText>
+      <EmptyStateText className="text-center">{zh("No bundled plugins found.")}</EmptyStateText>
     </div>
   ) : (
     <Table scrollable>
       <TableHead>
         <TableRow>
           <TableHeaderCell className="w-0" />
-          <TableHeaderCell>Display Name</TableHeaderCell>
-          <TableHeaderCell>Name</TableHeaderCell>
-          <TableHeaderCell>Version</TableHeaderCell>
+          <TableHeaderCell>{zh("Display Name")}</TableHeaderCell>
+          <TableHeaderCell>{zh("Name")}</TableHeaderCell>
+          <TableHeaderCell>{zh("Version")}</TableHeaderCell>
           <TableHeaderCell />
         </TableRow>
       </TableHead>
@@ -401,8 +402,8 @@ function usePromptUninstall(pluginId: string | null, name: string) {
 
       const confirmed = await showConfirmDelete({
         id: `uninstall-plugin-${pluginId}`,
-        title: "Uninstall Plugin",
-        confirmText: "Uninstall",
+        title: zh("Uninstall Plugin"),
+        confirmText: zh("Uninstall"),
         description: (
           <>
             Permanently uninstall <InlineCode>{name}</InlineCode>?

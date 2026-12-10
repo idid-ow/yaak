@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import {
   type GrpcRequest,
   type HttpRequestHeader,
@@ -121,7 +122,7 @@ export function GrpcRequestPane({
     if (activeRequest.service == null || activeRequest.method == null) {
       alert({
         id: "grpc-invalid-service-method",
-        title: "Error",
+        title: zh("Error"),
         body: "Service or method not selected",
       });
     }
@@ -137,17 +138,17 @@ export function GrpcRequestPane({
 
   const tabs: TabItem[] = useMemo(
     () => [
-      { value: TAB_MESSAGE, label: "Message" },
+      { value: TAB_MESSAGE, label: zh("Message") },
       ...metadataTab,
       ...authTab,
       {
         value: TAB_SETTINGS,
-        label: "Settings",
+        label: zh("Settings"),
         rightSlot: <CountBadge count={numSettingsOverrides} />,
       },
       {
         value: TAB_DESCRIPTION,
-        label: "Info",
+        label: zh("Info"),
         rightSlot: hasDescription && <CountBadge count={true} />,
       },
     ],
@@ -217,14 +218,14 @@ export function GrpcRequestPane({
                   <IconButton
                     variant="border"
                     size="sm"
-                    title="Cancel"
+                    title={zh("Cancel")}
                     onClick={onCancel}
                     icon="x"
                   />
                   <IconButton
                     variant="border"
                     size="sm"
-                    title="Commit"
+                    title={zh("Commit")}
                     onClick={onCommit}
                     icon="check"
                   />
@@ -233,7 +234,7 @@ export function GrpcRequestPane({
               <IconButton
                 size="sm"
                 variant="border"
-                title={isStreaming ? "Connect" : "Send"}
+                title={isStreaming ? zh("Connect") : zh("Send")}
                 hotkeyAction="request.send"
                 onClick={isStreaming ? handleSend : handleConnect}
                 icon={isStreaming ? "send_horizontal" : "arrow_up_down"}
@@ -243,7 +244,7 @@ export function GrpcRequestPane({
             <IconButton
               size="sm"
               variant="border"
-              title={methodType === "unary" ? "Send" : "Connect"}
+              title={methodType === "unary" ? zh("Send") : zh("Connect")}
               hotkeyAction="request.send"
               onClick={isStreaming ? onCancel : handleConnect}
               disabled={methodType === "no-schema" || methodType === "no-method"}
@@ -259,7 +260,7 @@ export function GrpcRequestPane({
         </HStack>
       </div>
       <Tabs
-        label="Request"
+        label={zh("Request")}
         tabs={tabs}
         tabListClassName="mt-1 mb-1.5!"
         storageKey="grpc_request_tabs"
@@ -294,7 +295,7 @@ export function GrpcRequestPane({
         <TabContent value={TAB_DESCRIPTION}>
           <div className="grid grid-rows-[auto_minmax(0,1fr)] h-full">
             <PlainInput
-              label="Request Name"
+              label={zh("Request Name")}
               hideLabel
               forceUpdateKey={forceUpdateKey}
               defaultValue={activeRequest.name}
@@ -305,7 +306,7 @@ export function GrpcRequestPane({
             />
             <MarkdownEditor
               name="request-description"
-              placeholder="Request description"
+              placeholder={zh("Request description")}
               defaultValue={activeRequest.description}
               stateKey={`description.${activeRequest.id}`}
               onChange={handleDescriptionChange}

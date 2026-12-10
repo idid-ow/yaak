@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import {
   type ImportDestination,
   type ImportPlan,
@@ -331,7 +332,7 @@ function LoadedImportDataDialog({
       <>
         <VStack space={4} className="pb-4">
           <div className="rounded-lg border border-border-subtle divide-y divide-border-subtle">
-            <PreviewRow label="Detected format" value={plan.importer} />
+            <PreviewRow label={zh("Detected format")} value={plan.importer} />
             <PreviewRow label={destinationLabel} value={destinationValue} />
           </div>
 
@@ -393,7 +394,7 @@ function LoadedImportDataDialog({
           }
           actions={[
             {
-              label: "Back",
+              label: zh("Back"),
               disabled: isLoading,
               onClick: () => {
                 setPlan(null);
@@ -402,10 +403,10 @@ function LoadedImportDataDialog({
             },
             {
               label: isLoading
-                ? "Importing"
+                ? zh("Importing")
                 : changeCount > 0
-                  ? `Apply ${changeCount} ${changeCount === 1 ? "Change" : "Changes"}`
-                  : "Done",
+                  ? `应用 ${changeCount} 项更改`
+                  : zh("Done"),
               color: "primary",
               isLoading,
               onClick: handleCommit,
@@ -424,30 +425,30 @@ function LoadedImportDataDialog({
     >
       <Select
         name="import-destination-kind"
-        label="Import into"
+        label={zh("Import into")}
         labelPosition="left"
         size="sm"
         value={destinationKind}
         onChange={setDestinationChoice}
         options={[
-          { value: "new", label: "New Workspace" },
+          { value: "new", label: zh("New Workspace") },
           ...(currentWorkspace != null
-            ? [{ value: "current" as const, label: "Current Workspace" }]
+            ? [{ value: "current" as const, label: zh("Current Workspace") }]
             : []),
-          { value: "other", label: "Other Workspace" },
+          { value: "other", label: zh("Other Workspace") },
         ]}
       />
       {destinationKind === "other" && (
         <Select
           name="import-destination-workspace"
-          label="Workspace"
+          label={zh("Workspace")}
           hideLabel
           size="sm"
           value={otherWorkspaceId ?? ""}
           onChange={(id) => setOtherWorkspaceId(id === "" ? null : id)}
           filterable
           options={[
-            { value: "", label: "Select a workspace" },
+            { value: "", label: zh("Select a workspace") },
             ...workspaces
               .filter((w) => w.id !== currentWorkspace?.id)
               .map((w) => ({ value: w.id, label: w.name })),
@@ -460,7 +461,7 @@ function LoadedImportDataDialog({
   return (
     <>
       <VStack space={4} className="h-full pb-4">
-        <CommercialUseBanner source="data-import" title="Importing work data?" />
+        <CommercialUseBanner source="data-import" title={zh("Importing work data?")} />
 
         <ImportSourceList
           sources={sources}
@@ -498,9 +499,9 @@ function LoadedImportDataDialog({
       <DialogFooter
         leftSlot={destinationPicker}
         actions={[
-          { label: "Cancel", disabled: isLoading, onClick: cancel },
+          { label: zh("Cancel"), disabled: isLoading, onClick: cancel },
           {
-            label: isLoading ? "Analyzing" : "Preview Import",
+            label: isLoading ? zh("Analyzing") : zh("Preview Import"),
             color: "primary",
             disabled:
               sources.length === 0 ||
@@ -531,7 +532,7 @@ function ImportTreeRow({
         )}
         <div className="truncate flex-1">{row.label}</div>
         {row.kind === "destination" && row.isNew && (
-          <ActionChip label="new" help="Created by this import" color="success" />
+          <ActionChip label={zh("new")} help={zh("Created by this import")} color="success" />
         )}
       </>
     );
@@ -553,8 +554,8 @@ function ImportTreeRow({
             value={item.resolution ?? "keep_mine"}
             onChange={(v) => onResolveConflict(item.modelId, v)}
             options={[
-              { value: "keep_mine", label: "Keep mine" },
-              { value: "take_source", label: "Take source" },
+              { value: "keep_mine", label: zh("Keep mine") },
+              { value: "take_source", label: zh("Take source") },
             ]}
           />
         </div>
@@ -711,7 +712,7 @@ function buildItemTree(items: ImportPlanItem[]): CheckboxTreeNode<TreeRow>[] {
   return [
     {
       key: "group:environments",
-      data: { kind: "group", label: "Variables" },
+      data: { kind: "group", label: zh("Variables") },
       children: environments.map((e) => toNode(e, new Set())),
     },
     ...nodes,

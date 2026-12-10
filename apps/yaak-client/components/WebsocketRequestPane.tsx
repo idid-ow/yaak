@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { WebsocketRequest } from "@yaakapp-internal/models";
 import {
   flushAllModelWrites,
@@ -116,23 +117,23 @@ export function WebsocketRequestPane({ style, fullHeight, className, activeReque
     return [
       {
         value: TAB_MESSAGE,
-        label: "Message",
+        label: zh("Message"),
       } as TabItem,
       {
         value: TAB_PARAMS,
         rightSlot: <CountBadge count={urlParameterPairs.length} />,
-        label: "Params",
+        label: zh("Params"),
       },
       ...headersTab,
       ...authTab,
       {
         value: TAB_SETTINGS,
-        label: "Settings",
+        label: zh("Settings"),
         rightSlot: <CountBadge count={numSettingsOverrides} />,
       },
       {
         value: TAB_DESCRIPTION,
-        label: "Info",
+        label: zh("Info"),
         rightSlot: hasDescription && <CountBadge count={true} />,
       },
     ];
@@ -222,7 +223,7 @@ export function WebsocketRequestPane({ style, fullHeight, className, activeReque
                 isLoading && (
                   <IconButton
                     size="xs"
-                    title="Close connection"
+                    title={zh("Close connection")}
                     icon="x"
                     iconColor="secondary"
                     className="w-8 mr-0.5 h-full!"
@@ -242,7 +243,7 @@ export function WebsocketRequestPane({ style, fullHeight, className, activeReque
           </div>
           <Tabs
             ref={tabsRef}
-            label="Request"
+            label={zh("Request")}
             tabs={tabs}
             tabListClassName="mt-1 mb-1.5!"
             storageKey={TABS_STORAGE_KEY}
@@ -287,7 +288,7 @@ export function WebsocketRequestPane({ style, fullHeight, className, activeReque
             <TabContent value={TAB_DESCRIPTION}>
               <div className="grid grid-rows-[auto_minmax(0,1fr)] h-full">
                 <PlainInput
-                  label="Request Name"
+                  label={zh("Request Name")}
                   hideLabel
                   forceUpdateKey={forceUpdateKey}
                   defaultValue={activeRequest.name}
@@ -298,7 +299,7 @@ export function WebsocketRequestPane({ style, fullHeight, className, activeReque
                 />
                 <MarkdownEditor
                   name="request-description"
-                  placeholder="Request description"
+                  placeholder={zh("Request description")}
                   defaultValue={activeRequest.description}
                   stateKey={`description.${activeRequest.id}`}
                   forceUpdateKey={forceUpdateKey}

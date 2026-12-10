@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { patchModel, settingsAtom } from "@yaakapp-internal/models";
 import {
   Heading,
@@ -96,14 +97,14 @@ export function SettingsHotkeys() {
   return (
     <VStack space={3} className="mb-4">
       <div className="mb-3">
-        <Heading>Keyboard Shortcuts</Heading>
+        <Heading>{zh("Keyboard Shortcuts")}</Heading>
         <p className="text-text-subtle">
-          Click the menu button to add, remove, or reset keyboard shortcuts.
+          {zh("Click the menu button to add, remove, or reset keyboard shortcuts.")}
         </p>
       </div>
       <PlainInput
-        label="Filter"
-        placeholder="Filter shortcuts..."
+        label={zh("Filter")}
+        placeholder={zh("Filter shortcuts...")}
         defaultValue={filter}
         onChange={setFilter}
         hideLabel
@@ -112,9 +113,9 @@ export function SettingsHotkeys() {
       <Table>
         <TableHead>
           <TableRow>
-            <TableHeaderCell>Scope</TableHeaderCell>
-            <TableHeaderCell>Action</TableHeaderCell>
-            <TableHeaderCell>Shortcut</TableHeaderCell>
+            <TableHeaderCell>{zh("Scope")}</TableHeaderCell>
+            <TableHeaderCell>{zh("Action")}</TableHeaderCell>
+            <TableHeaderCell>{zh("Shortcut")}</TableHeaderCell>
             <TableHeaderCell></TableHeaderCell>
           </TableRow>
         </TableHead>
@@ -197,7 +198,7 @@ function HotkeyRow({ action, currentKeys, defaultKeys, onSave, onReset }: Hotkey
   // Build dropdown items dynamically
   const dropdownItems: DropdownItem[] = [
     {
-      label: "Add Keyboard Shortcut",
+      label: zh("Add Keyboard Shortcut"),
       leftSlot: <Icon icon="plus" />,
       onSelect: handleStartRecording,
     },
@@ -209,7 +210,7 @@ function HotkeyRow({ action, currentKeys, defaultKeys, onSave, onReset }: Hotkey
       dropdownItems.push({
         label: (
           <HStack space={1.5}>
-            <span>Remove</span>
+            <span>{zh("Remove")}</span>
             <HotkeyRaw labelParts={formatHotkeyString(key)} variant="with-bg" className="text-xs" />
           </HStack>
         ),
@@ -224,7 +225,7 @@ function HotkeyRow({ action, currentKeys, defaultKeys, onSave, onReset }: Hotkey
           type: "separator",
         },
         {
-          label: "Remove All Shortcuts",
+          label: zh("Remove All Shortcuts"),
           leftSlot: <Icon icon="trash" />,
           onSelect: handleClearAll,
         },
@@ -237,7 +238,7 @@ function HotkeyRow({ action, currentKeys, defaultKeys, onSave, onReset }: Hotkey
       type: "separator",
     });
     dropdownItems.push({
-      label: "Reset to Default",
+      label: zh("Reset to Default"),
       leftSlot: <Icon icon="refresh" />,
       onSelect: onReset,
     });
@@ -254,7 +255,7 @@ function HotkeyRow({ action, currentKeys, defaultKeys, onSave, onReset }: Hotkey
       <TableCell>
         <HStack space={1.5} className="py-1">
           {isDisabled ? (
-            <span className="text-text-subtlest">Disabled</span>
+            <span className="text-text-subtlest">{zh("Disabled")}</span>
           ) : (
             currentKeys.map((k) => (
               <HotkeyRaw key={k} labelParts={formatHotkeyString(k)} variant="with-bg" />
@@ -267,7 +268,7 @@ function HotkeyRow({ action, currentKeys, defaultKeys, onSave, onReset }: Hotkey
           <IconButton
             icon="ellipsis_vertical"
             size="sm"
-            title="Hotkey actions"
+            title={zh("Hotkey actions")}
             className="ml-auto text-text-subtlest"
           />
         </Dropdown>
@@ -332,7 +333,7 @@ function RecordHotkeyDialog({ label, onSave, onCancel }: RecordHotkeyDialogProps
         <button
           type="button"
           data-disable-hotkey
-          aria-label="Keyboard shortcut input"
+          aria-label={zh("Keyboard shortcut input")}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           onClick={(e) => {
@@ -348,16 +349,16 @@ function RecordHotkeyDialog({ label, onSave, onCancel }: RecordHotkeyDialogProps
           {recordedKey ? (
             <HotkeyRaw labelParts={formatHotkeyString(recordedKey)} />
           ) : (
-            <span className="text-text-subtlest">Press keys...</span>
+            <span className="text-text-subtlest">{zh("Press keys...")}</span>
           )}
         </button>
       </div>
       <HStack space={2} justifyContent="end">
         <Button color="secondary" onClick={onCancel}>
-          Cancel
+          {zh("Cancel")}
         </Button>
         <Button color="primary" onClick={handleSave} disabled={!recordedKey}>
-          Save
+          {zh("Save")}
         </Button>
       </HStack>
     </VStack>

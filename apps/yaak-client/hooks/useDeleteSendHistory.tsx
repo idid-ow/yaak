@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import {
   grpcConnectionsAtom,
   httpResponsesAtom,
@@ -31,7 +32,7 @@ export function useDeleteSendHistory() {
       if (labels.length === 0) {
         showAlert({
           id: "no-responses",
-          title: "Nothing to Delete",
+          title: zh("Nothing to Delete"),
           body: "There is no Http, Grpc, or Websocket history",
         });
         return;
@@ -39,8 +40,12 @@ export function useDeleteSendHistory() {
 
       const confirmed = await showConfirmDelete({
         id: "delete-send-history",
-        title: "Clear Send History",
-        description: <>Delete {labels.join(" and ")}?</>,
+        title: zh("Clear Send History"),
+        description: (
+          <>
+            {zh("Delete")} {labels.join(" and ")}?
+          </>
+        ),
       });
       if (!confirmed) return false;
 

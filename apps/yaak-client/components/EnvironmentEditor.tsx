@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { Environment } from "@yaakapp-internal/models";
 import { patchModel } from "@yaakapp-internal/models";
 import type { GenericCompletionOption } from "@yaakapp-internal/plugins";
@@ -114,11 +115,11 @@ export function EnvironmentEditor({ environment, hideName, className, setRef }: 
           {isEncryptionEnabled ? (
             !allVariableAreEncrypted ? (
               <PillButton color="notice" onClick={() => encryptEnvironment(environment)}>
-                Encrypt All Variables
+                {zh("Encrypt All Variables")}
               </PillButton>
             ) : (
               <PillButton color="secondary" onClick={setupOrConfigureEncryption}>
-                Encryption Settings
+                {zh("Encryption Settings")}
               </PillButton>
             )
           ) : (
@@ -143,13 +144,13 @@ export function EnvironmentEditor({ environment, hideName, className, setRef }: 
             className="mr-3"
             actions={[
               {
-                label: "Encrypt Variables",
+                label: zh("Encrypt Variables"),
                 onClick: () => encryptEnvironment(environment),
                 color: "success",
               },
             ]}
           >
-            This sharable environment contains plain-text secrets
+            {zh("This sharable environment contains plain-text secrets")}
           </DismissibleBanner>
         )}
       </div>

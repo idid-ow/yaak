@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { GrpcEvent, GrpcRequest } from "@yaakapp-internal/models";
 import { HStack, Icon, type IconProps, LoadingIcon, VStack } from "@yaakapp-internal/ui";
 import { useAtomValue, useSetAtom } from "jotai";
@@ -68,7 +69,9 @@ export function GrpcResponsePane({ style, methodType, activeRequest }: Props) {
   const header = (
     <HStack className="pl-3 mb-1 font-mono text-sm text-text-subtle overflow-x-auto hide-scrollbars">
       <HStack space={2}>
-        <span className="whitespace-nowrap">{events.length} Messages</span>
+        <span className="whitespace-nowrap">
+          {events.length} {zh("Messages")}
+        </span>
         {activeConnection.state !== "closed" && (
           <LoadingIcon size="sm" className="text-text-subtlest" />
         )}
@@ -168,7 +171,7 @@ function GrpcEventDetail({
         />
         {!showLarge && event.content.length > 1000 * 1000 ? (
           <VStack space={2} className="italic text-text-subtlest">
-            Message previews larger than 1MB are hidden
+            {zh("Message previews larger than 1MB are hidden")}
             <div>
               <Button
                 onClick={() => {
@@ -183,7 +186,7 @@ function GrpcEventDetail({
                 variant="border"
                 size="xs"
               >
-                Try Showing
+                {zh("Try Showing")}
               </Button>
             </div>
           </VStack>
@@ -233,16 +236,16 @@ function getEventDisplay(
   status: GrpcEvent["status"],
 ): { icon: IconProps["icon"]; color: IconProps["color"]; title: string } {
   if (eventType === "server_message") {
-    return { icon: "arrow_big_down_dash", color: "info", title: "Server message" };
+    return { icon: "arrow_big_down_dash", color: "info", title: zh("Server message") };
   }
   if (eventType === "client_message") {
-    return { icon: "arrow_big_up_dash", color: "primary", title: "Client message" };
+    return { icon: "arrow_big_up_dash", color: "primary", title: zh("Client message") };
   }
   if (eventType === "error" || (status != null && status > 0)) {
-    return { icon: "alert_triangle", color: "danger", title: "Error" };
+    return { icon: "alert_triangle", color: "danger", title: zh("Error") };
   }
   if (eventType === "connection_end") {
-    return { icon: "check", color: "success", title: "Connection response" };
+    return { icon: "check", color: "success", title: zh("Connection response") };
   }
-  return { icon: "info", color: undefined, title: "Event" };
+  return { icon: "info", color: undefined, title: zh("Event") };
 }

@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { Workspace } from "@yaakapp-internal/models";
 import { workspacesAtom } from "@yaakapp-internal/models";
 import { VStack } from "@yaakapp-internal/ui";
@@ -5,7 +6,6 @@ import { useAtomValue } from "jotai";
 import { useCallback, useMemo, useState } from "react";
 import slugify from "slugify";
 import { activeWorkspaceAtom } from "../hooks/useActiveWorkspace";
-import { pluralizeCount } from "../lib/pluralize";
 import { rpc } from "../lib/rpc";
 import { CommercialUseBanner } from "./CommercialUseBanner";
 import { Checkbox } from "./core/Checkbox";
@@ -89,7 +89,7 @@ function ExportDataDialogContent({
   return (
     <>
       <VStack space={3} className="pb-4">
-        <CommercialUseBanner source="data-export" title="Exporting work data?" />
+        <CommercialUseBanner source="data-export" title={zh("Exporting work data?")} />
 
         <table className="w-full mb-auto min-w-full max-w-full divide-y divide-surface-highlight">
           <thead>
@@ -98,12 +98,12 @@ function ExportDataDialogContent({
                 <Checkbox
                   checked={!allSelected && !noneSelected ? "indeterminate" : allSelected}
                   hideLabel
-                  title="All workspaces"
+                  title={zh("All workspaces")}
                   onChange={handleToggleAll}
                 />
               </th>
               <th className="py-2 text-left pl-4" onClick={handleToggleAll}>
-                Workspace
+                {zh("Workspace")}
               </th>
             </tr>
           </thead>
@@ -136,21 +136,21 @@ function ExportDataDialogContent({
           <Checkbox
             checked={includePrivateEnvironments}
             onChange={setIncludePrivateEnvironments}
-            title="Include private environments"
-            help='Environments marked as "sharable" will be exported by default'
+            title={zh("Include private environments")}
+            help={zh('Environments marked as "sharable" will be exported by default')}
           />
         </DetailsBanner>
       </VStack>
       <DialogFooter
         leftSlot={
           <Link href="https://yaak.app/button/new" noUnderline className="text-text-subtlest">
-            Create Run Button
+            {zh("Create Run Button")}
           </Link>
         }
         actions={[
-          { label: "Cancel", onClick: onHide },
+          { label: zh("Cancel"), onClick: onHide },
           {
-            label: `Export ${pluralizeCount("Workspace", numSelected, { omitSingle: true, noneWord: "Nothing" })}`,
+            label: numSelected > 0 ? `导出 ${numSelected} 个工作区` : "导出工作区",
             color: "primary",
             disabled: noneSelected,
             onClick: () => handleExport(),

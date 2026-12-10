@@ -1,3 +1,4 @@
+import { zh } from "../../locales/zh-cn";
 import { patchModel, settingsAtom } from "@yaakapp-internal/models";
 import { Heading, HStack, Icon, type IconProps, VStack } from "@yaakapp-internal/ui";
 import { useAtomValue } from "jotai";
@@ -74,32 +75,34 @@ export function SettingsTheme() {
   return (
     <VStack space={1.5} className="mb-4">
       <div className="mb-3">
-        <Heading>Theme</Heading>
+        <Heading>{zh("Theme")}</Heading>
         <p className="text-text-subtle">
           Make Yaak your own by selecting a theme, or{" "}
           <Link href="https://yaak.app/docs/plugin-development/plugins-quick-start">
-            Create Your Own
+            {zh("Create Your Own")}
           </Link>
         </p>
       </div>
       <SettingsList className="space-y-8">
-        <SettingsSection title="Theme">
+        <SettingsSection title={zh("Theme")}>
           <ModelSettingRowSelect
             model={settings}
             modelKey="appearance"
-            title="Appearance"
-            description="Choose whether Yaak follows your system appearance or uses a fixed mode."
+            title={zh("Appearance")}
+            description={zh(
+              "Choose whether Yaak follows your system appearance or uses a fixed mode.",
+            )}
             options={[
-              { label: "Automatic", value: "system" },
-              { label: "Light", value: "light" },
-              { label: "Dark", value: "dark" },
+              { label: zh("Automatic"), value: "system" },
+              { label: zh("Light"), value: "light" },
+              { label: zh("Dark"), value: "dark" },
             ]}
           />
           {(settings.appearance === "system" || settings.appearance === "light") && (
             <SettingRowSelect
               name="lightTheme"
-              title="Light theme"
-              description="Theme used when Yaak is in light mode."
+              title={zh("Light theme")}
+              description={zh("Theme used when Yaak is in light mode.")}
               value={activeTheme.data.light.id}
               options={lightThemes}
               onChange={(themeLight) => patchModel(settings, { themeLight })}
@@ -108,8 +111,8 @@ export function SettingsTheme() {
           {(settings.appearance === "system" || settings.appearance === "dark") && (
             <SettingRowSelect
               name="darkTheme"
-              title="Dark theme"
-              description="Theme used when Yaak is in dark mode."
+              title={zh("Dark theme")}
+              description={zh("Theme used when Yaak is in dark mode.")}
               value={activeTheme.data.dark.id}
               options={darkThemes}
               onChange={(themeDark) => patchModel(settings, { themeDark })}
@@ -117,7 +120,7 @@ export function SettingsTheme() {
           )}
         </SettingsSection>
 
-        <SettingsSection title="Preview">
+        <SettingsSection title={zh("Preview")}>
           <VStack
             space={3}
             className="mt-4 w-full bg-surface p-3 border border-dashed border-border-subtle rounded-sm overflow-x-auto"
@@ -125,7 +128,7 @@ export function SettingsTheme() {
             <HStack className="text" space={1.5}>
               <Icon icon={appearance === "dark" ? "moon" : "sun"} />
               <strong>{activeTheme.data.active.label}</strong>
-              <em>(preview)</em>
+              <em>{zh("(preview)")}</em>
             </HStack>
             <HStack space={1.5} className="w-full">
               {buttonColors.map((c, i) => (
