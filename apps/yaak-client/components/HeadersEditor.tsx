@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { HttpRequestHeader } from "@yaakapp-internal/models";
 import { HStack } from "@yaakapp-internal/ui";
 import { acceptLanguages } from "../lib/data/acceptLanguages";
@@ -92,7 +93,7 @@ export function HeadersEditor({
         nameAutocomplete={nameAutocomplete}
         nameAutocompleteFunctions
         nameAutocompleteVariables
-        namePlaceholder="Header-Name"
+        namePlaceholder={zh("Header Name")}
         nameValidate={validateHttpHeader}
         onChange={onChange}
         pairs={headers}

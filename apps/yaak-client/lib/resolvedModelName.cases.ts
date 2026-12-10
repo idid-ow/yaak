@@ -74,6 +74,6 @@ export const resolvedModelNameCases: ResolvedModelNameCase[] = [
   {
     name: "falls back to a generic name when the url is empty",
     url: "",
-    expected: "HTTP Request",
+    expected: "HTTP 请求",
   },
 ];

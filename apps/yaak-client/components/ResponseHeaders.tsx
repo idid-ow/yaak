@@ -1,3 +1,5 @@
+import { zhCN } from "date-fns/locale";
+import { zh } from "../locales/zh-cn";
 import type { HttpResponse } from "@yaakapp-internal/models";
 import { format, formatDistanceToNowStrict } from "date-fns";
 import { useMemo } from "react";
@@ -28,17 +30,20 @@ export function ResponseHeaders({ response }: Props) {
   );
   return (
     <div className="overflow-auto h-full pb-4 gap-y-3 flex flex-col pr-0.5">
-      <DetailsBanner storageKey={`${response.requestId}.general`} summary={<h2>Info</h2>}>
+      <DetailsBanner storageKey={`${response.requestId}.general`} summary={<h2>{zh("Info")}</h2>}>
         <KeyValueRows>
-          <KeyValueRow labelColor="secondary" label="Sent">
+          <KeyValueRow labelColor="secondary" label={zh("Sent at")}>
             <time
               dateTime={new Date(`${response.createdAt}Z`).toISOString()}
-              title={formatDistanceToNowStrict(`${response.createdAt}Z`, { addSuffix: true })}
+              title={formatDistanceToNowStrict(`${response.createdAt}Z`, {
+                addSuffix: true,
+                locale: zhCN,
+              })}
             >
-              {format(`${response.createdAt}Z`, "MMM d, yyyy, h:mm:ss a O")}
+              {format(`${response.createdAt}Z`, "yyyy-MM-dd HH:mm:ss O")}
             </time>
           </KeyValueRow>
-          <KeyValueRow labelColor="secondary" label="Request URL">
+          <KeyValueRow labelColor="secondary" label={zh("Enter URL label")}>
             <div className="flex items-center gap-1">
               <span className="select-text cursor-text">{response.url}</span>
               <IconButton
@@ -46,14 +51,14 @@ export function ResponseHeaders({ response }: Props) {
                 className="inline-block w-auto h-auto! opacity-50 hover:opacity-100"
                 icon="external_link"
                 onClick={() => platform.openUrl(response.url)}
-                title="Open in browser"
+                title={zh("Open in browser")}
               />
             </div>
           </KeyValueRow>
-          <KeyValueRow labelColor="secondary" label="Remote Address">
+          <KeyValueRow labelColor="secondary" label={zh("Remote Address")}>
             {response.remoteAddr ?? <span className="text-text-subtlest">--</span>}
           </KeyValueRow>
-          <KeyValueRow labelColor="secondary" label="Version">
+          <KeyValueRow labelColor="secondary" label={zh("HTTP Version")}>
             {response.version ?? <span className="text-text-subtlest">--</span>}
           </KeyValueRow>
         </KeyValueRows>
@@ -62,7 +67,7 @@ export function ResponseHeaders({ response }: Props) {
         storageKey={`${response.requestId}.request_headers`}
         summary={
           <h2 className="flex items-center">
-            Request Headers <CountBadge showZero count={requestHeaders.length} />
+            {zh("Request headers")} <CountBadge showZero count={requestHeaders.length} />
           </h2>
         }
       >
@@ -84,7 +89,7 @@ export function ResponseHeaders({ response }: Props) {
         storageKey={`${response.requestId}.response_headers`}
         summary={
           <h2 className="flex items-center">
-            Response Headers <CountBadge showZero count={responseHeaders.length} />
+            {zh("Response headers")} <CountBadge showZero count={responseHeaders.length} />
           </h2>
         }
       >
@@ -106,5 +111,5 @@ export function ResponseHeaders({ response }: Props) {
 }
 
 function NoHeaders() {
-  return <span className="text-text-subtlest text-sm italic">No Headers</span>;
+  return <span className="text-text-subtlest text-sm italic">{zh("No Headers")}</span>;
 }

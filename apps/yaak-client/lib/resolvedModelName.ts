@@ -1,3 +1,4 @@
+import { zh } from "../locales/zh-cn";
 import type { AnyModel } from "@yaakapp-internal/models";
 import { foldersAtom } from "@yaakapp-internal/models";
 import { jotaiStore } from "./jotai";
@@ -20,11 +21,11 @@ export function resolvedModelName(r: AnyModel | null): string {
   if (withoutVariables.trim() === "") {
     return r.model === "http_request"
       ? r.bodyType && r.bodyType === "graphql"
-        ? "GraphQL Request"
-        : "HTTP Request"
+        ? zh("GraphQL Request")
+        : zh("HTTP Request")
       : r.model === "websocket_request"
-        ? "WebSocket Request"
-        : "gRPC Request";
+        ? zh("WebSocket Request")
+        : zh("gRPC Request");
   }
 
   // GRPC gets nice short names
